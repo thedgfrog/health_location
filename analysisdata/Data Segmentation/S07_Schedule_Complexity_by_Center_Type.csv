@@ -1,0 +1,10 @@
+﻿HealthCenterTypeDescription,ScheduleComplexity,TotalHealthCenters,PercentageWithinCenterType
+Administrative,Low,539,77.11
+Administrative,Medium,154,22.03
+Administrative,High,6,0.86
+Administrative/Service Delivery Site,Low,689,74.73
+Administrative/Service Delivery Site,Medium,224,24.30
+Administrative/Service Delivery Site,High,9,0.98
+Service Delivery Site,Low,212,14.15
+Service Delivery Site,Medium,599,39.99
+Service Delivery Site,High,687,45.86

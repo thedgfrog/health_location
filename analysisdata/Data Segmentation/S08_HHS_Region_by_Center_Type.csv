@@ -1,0 +1,31 @@
+﻿HHSRegionName,HealthCenterTypeDescription,TotalHealthCenters,PercentageWithinRegion
+Region 1,Service Delivery Site,104,47.49
+Region 1,Administrative/Service Delivery Site,72,32.88
+Region 1,Administrative,43,19.63
+Region 10,Service Delivery Site,99,48.06
+Region 10,Administrative/Service Delivery Site,55,26.70
+Region 10,Administrative,52,25.24
+Region 2,Service Delivery Site,123,50.62
+Region 2,Administrative/Service Delivery Site,74,30.45
+Region 2,Administrative,46,18.93
+Region 3,Service Delivery Site,139,47.44
+Region 3,Administrative/Service Delivery Site,101,34.47
+Region 3,Administrative,53,18.09
+Region 4,Service Delivery Site,263,50.10
+Region 4,Administrative/Service Delivery Site,136,25.90
+Region 4,Administrative,126,24.00
+Region 5,Service Delivery Site,230,50.55
+Region 5,Administrative/Service Delivery Site,142,31.21
+Region 5,Administrative,83,18.24
+Region 6,Service Delivery Site,170,47.75
+Region 6,Administrative/Service Delivery Site,104,29.21
+Region 6,Administrative,82,23.03
+Region 7,Service Delivery Site,70,47.62
+Region 7,Administrative/Service Delivery Site,46,31.29
+Region 7,Administrative,31,21.09
+Region 8,Service Delivery Site,59,45.04
+Region 8,Administrative/Service Delivery Site,41,31.30
+Region 8,Administrative,31,23.66
+Region 9,Service Delivery Site,259,45.84
+Region 9,Administrative,153,27.08
+Region 9,Administrative/Service Delivery Site,153,27.08

@@ -1,0 +1,162 @@
+﻿StateAbbreviation,LocationTypeDescription,TotalLocations,StateTotalLocations,PercentageWithinState
+AK,Permanent,205,222,92.34
+AK,Seasonal,14,222,6.31
+AK,Mobile Van,3,222,1.35
+AL,Permanent,184,218,84.40
+AL,Mobile Van,18,218,8.26
+AL,Seasonal,16,218,7.34
+AR,Permanent,228,267,85.39
+AR,Seasonal,32,267,11.99
+AR,Mobile Van,7,267,2.62
+AS,Permanent,7,8,87.50
+AS,Mobile Van,1,8,12.50
+AZ,Permanent,235,285,82.46
+AZ,Seasonal,26,285,9.12
+AZ,Mobile Van,24,285,8.42
+CA,Permanent,2422,2745,88.23
+CA,Mobile Van,219,2745,7.98
+CA,Seasonal,104,2745,3.79
+CO,Permanent,223,291,76.63
+CO,Seasonal,54,291,18.56
+CO,Mobile Van,14,291,4.81
+CT,Permanent,356,459,77.56
+CT,Seasonal,90,459,19.61
+CT,Mobile Van,13,459,2.83
+DC,Permanent,77,79,97.47
+DC,Mobile Van,2,79,2.53
+DE,Permanent,13,15,86.67
+DE,Mobile Van,2,15,13.33
+FL,Permanent,641,824,77.79
+FL,Seasonal,113,824,13.71
+FL,Mobile Van,70,824,8.50
+FM,Permanent,16,16,100.00
+GA,Permanent,360,428,84.11
+GA,Mobile Van,37,428,8.64
+GA,Seasonal,31,428,7.24
+GU,Permanent,2,2,100.00
+HI,Permanent,104,119,87.39
+HI,Mobile Van,12,119,10.08
+HI,Seasonal,3,119,2.52
+IA,Permanent,79,105,75.24
+IA,Seasonal,23,105,21.90
+IA,Mobile Van,3,105,2.86
+ID,Permanent,186,225,82.67
+ID,Seasonal,29,225,12.89
+ID,Mobile Van,10,225,4.44
+IL,Permanent,474,539,87.94
+IL,Seasonal,41,539,7.61
+IL,Mobile Van,24,539,4.45
+IN,Permanent,390,444,87.84
+IN,Seasonal,38,444,8.56
+IN,Mobile Van,16,444,3.60
+KS,Permanent,141,187,75.40
+KS,Seasonal,39,187,20.86
+KS,Mobile Van,7,187,3.74
+KY,Permanent,516,658,78.42
+KY,Seasonal,120,658,18.24
+KY,Mobile Van,22,658,3.34
+LA,Permanent,268,466,57.51
+LA,Seasonal,173,466,37.12
+LA,Mobile Van,25,466,5.36
+MA,Permanent,261,301,86.71
+MA,Seasonal,28,301,9.30
+MA,Mobile Van,12,301,3.99
+MD,Permanent,124,167,74.25
+MD,Seasonal,31,167,18.56
+MD,Mobile Van,12,167,7.19
+ME,Permanent,164,202,81.19
+ME,Seasonal,32,202,15.84
+ME,Mobile Van,6,202,2.97
+MH,Permanent,5,6,83.33
+MH,Seasonal,1,6,16.67
+MI,Permanent,373,451,82.71
+MI,Seasonal,58,451,12.86
+MI,Mobile Van,20,451,4.43
+MN,Permanent,73,96,76.04
+MN,Seasonal,22,96,22.92
+MN,Mobile Van,1,96,1.04
+MO,Permanent,324,439,73.80
+MO,Seasonal,77,439,17.54
+MO,Mobile Van,38,439,8.66
+MP,Permanent,4,4,100.00
+MS,Permanent,185,319,57.99
+MS,Seasonal,111,319,34.80
+MS,Mobile Van,23,319,7.21
+MT,Permanent,115,146,78.77
+MT,Seasonal,24,146,16.44
+MT,Mobile Van,7,146,4.79
+NC,Permanent,544,678,80.24
+NC,Seasonal,82,678,12.09
+NC,Mobile Van,52,678,7.67
+ND,Permanent,28,34,82.35
+ND,Seasonal,5,34,14.71
+ND,Mobile Van,1,34,2.94
+NE,Permanent,65,93,69.89
+NE,Seasonal,25,93,26.88
+NE,Mobile Van,3,93,3.23
+NH,Permanent,58,83,69.88
+NH,Seasonal,20,83,24.10
+NH,Mobile Van,5,83,6.02
+NJ,Permanent,154,170,90.59
+NJ,Mobile Van,12,170,7.06
+NJ,Seasonal,4,170,2.35
+NM,Permanent,181,256,70.70
+NM,Seasonal,69,256,26.95
+NM,Mobile Van,6,256,2.34
+NV,Permanent,52,63,82.54
+NV,Mobile Van,9,63,14.29
+NV,Seasonal,2,63,3.17
+NY,Permanent,738,875,84.34
+NY,Seasonal,89,875,10.17
+NY,Mobile Van,48,875,5.49
+OH,Permanent,455,553,82.28
+OH,Seasonal,67,553,12.12
+OH,Mobile Van,31,553,5.61
+OK,Permanent,187,213,87.79
+OK,Seasonal,14,213,6.57
+OK,Mobile Van,12,213,5.63
+OR,Permanent,262,324,80.86
+OR,Seasonal,45,324,13.89
+OR,Mobile Van,17,324,5.25
+PA,Permanent,426,469,90.83
+PA,Mobile Van,23,469,4.90
+PA,Seasonal,20,469,4.26
+PR,Permanent,124,147,84.35
+PR,Mobile Van,23,147,15.65
+PW,Permanent,9,11,81.82
+PW,Seasonal,2,11,18.18
+RI,Permanent,58,71,81.69
+RI,Seasonal,9,71,12.68
+RI,Mobile Van,4,71,5.63
+SC,Permanent,268,329,81.46
+SC,Mobile Van,33,329,10.03
+SC,Seasonal,28,329,8.51
+SD,Permanent,46,46,100.00
+TN,Permanent,191,240,79.58
+TN,Seasonal,36,240,15.00
+TN,Mobile Van,13,240,5.42
+TX,Permanent,672,785,85.61
+TX,Seasonal,72,785,9.17
+TX,Mobile Van,41,785,5.22
+UT,Permanent,59,65,90.77
+UT,Mobile Van,6,65,9.23
+VA,Permanent,204,240,85.00
+VA,Seasonal,22,240,9.17
+VA,Mobile Van,14,240,5.83
+VI,Permanent,6,7,85.71
+VI,Mobile Van,1,7,14.29
+VT,Permanent,75,99,75.76
+VT,Seasonal,20,99,20.20
+VT,Mobile Van,4,99,4.04
+WA,Permanent,383,453,84.55
+WA,Seasonal,43,453,9.49
+WA,Mobile Van,27,453,5.96
+WI,Permanent,157,255,61.57
+WI,Seasonal,93,255,36.47
+WI,Mobile Van,5,255,1.96
+WV,Permanent,355,496,71.57
+WV,Seasonal,124,496,25.00
+WV,Mobile Van,17,496,3.43
+WY,Permanent,25,29,86.21
+WY,Mobile Van,4,29,13.79
+XX,Permanent,14,14,100.00

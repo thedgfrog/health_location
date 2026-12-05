@@ -1,0 +1,733 @@
+{
+  "catalog": "healthcare_location",
+  "exported_at": "2026-12-05",
+  "schemas": [
+    {
+      "name": "bronze",
+      "tables": [
+        {
+          "name": "health_center_service",
+          "type": "TableType.MANAGED",
+          "comment": null,
+          "columns": [
+            {
+              "name": "Health Center Type",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Number",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "BHCMIS Organization Identification Number",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "BPHC Assigned Number",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Site Name",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Site Address",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Site City",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Site State Abbreviation",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Site Postal Code",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Site Telephone Number",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Site Web Address",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Operating Hours per Week",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Location Setting Identification Number",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Service Delivery Site Location Setting Description",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Status Identification Number",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Site Status Description",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "FQHC Site Medicare Billing Number",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "FQHC Site NPI Number",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Location Identification Number",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Location Type Description",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Type Identification Number",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Type Description",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Operator Identification Number",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Operator Description",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Operating Schedule Identification Number",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Operational Schedule Description",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Operating Calendar Surrogate Key",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Operating Calendar",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Site Added to Scope this Date",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Name",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Organization Street Address",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Organization City",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Organization State",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Health Center Organization ZIP Code",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Grantee Organization Type Description",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Geocoding Artifact Address Primary X Coordinate",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Geocoding Artifact Address Primary Y Coordinate",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "U.S. - Mexico Border 100 Kilometer Indicator",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "U.S. - Mexico Border County Indicator",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "State and County Federal Information Processing Standard Code",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Complete County Name",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "County Equivalent Name",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "County Description",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "HHS Region Code",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "HHS Region Name",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "State FIPS Code",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "State Name",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "State FIPS and Congressional District Number Code",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Congressional District Number",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Congressional District Name",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Congressional District Code",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "U.S. Congressional Representative Name",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Name of U.S. Senator Number One",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Name of U.S. Senator Number Two",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Data Warehouse Record Create Date",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "_rescued_data",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "_ingested_at",
+              "type": "ColumnTypeName.TIMESTAMP",
+              "comment": null
+            }
+          ]
+        }
+      ],
+      "views": []
+    },
+    {
+      "name": "default",
+      "tables": [],
+      "views": []
+    },
+    {
+      "name": "gold",
+      "tables": [
+        {
+          "name": "dim_date",
+          "type": "TableType.MANAGED",
+          "comment": "Created by the file upload UI",
+          "columns": [
+            {
+              "name": "DateID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "FullDate",
+              "type": "ColumnTypeName.TIMESTAMP",
+              "comment": null
+            },
+            {
+              "name": "Day",
+              "type": "ColumnTypeName.LONG",
+              "comment": null
+            },
+            {
+              "name": "Month",
+              "type": "ColumnTypeName.LONG",
+              "comment": null
+            },
+            {
+              "name": "QuarterNumber",
+              "type": "ColumnTypeName.LONG",
+              "comment": null
+            },
+            {
+              "name": "Year",
+              "type": "ColumnTypeName.LONG",
+              "comment": null
+            }
+          ]
+        },
+        {
+          "name": "dim_health_center",
+          "type": "TableType.MANAGED",
+          "comment": "Created by the file upload UI",
+          "columns": [
+            {
+              "name": "HealthCenterID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "HealthCenterNumber",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "HealthCenterName",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "HealthCenterType",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "HealthCenterTypeDescription",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "OperatorID",
+              "type": "ColumnTypeName.LONG",
+              "comment": null
+            },
+            {
+              "name": "OperatorDescription",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "OrganizationStreetAddress",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "OrganizationCity",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "OrganizationState",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "OrganizationZIPCode",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "GranteeOrganizationType",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            }
+          ]
+        },
+        {
+          "name": "dim_location",
+          "type": "TableType.MANAGED",
+          "comment": "Created by the file upload UI",
+          "columns": [
+            {
+              "name": "LocationID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "SiteAddress",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "SiteCity",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "StateAbbreviation",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "PostalCode",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "TelephoneNumber",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "WebAddress",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "Longitude",
+              "type": "ColumnTypeName.DOUBLE",
+              "comment": null
+            },
+            {
+              "name": "Latitude",
+              "type": "ColumnTypeName.DOUBLE",
+              "comment": null
+            },
+            {
+              "name": "CountyName",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "CountyEquivalentName",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "CountyDescription",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "CountyFIPS",
+              "type": "ColumnTypeName.LONG",
+              "comment": null
+            },
+            {
+              "name": "HHSRegionCode",
+              "type": "ColumnTypeName.LONG",
+              "comment": null
+            },
+            {
+              "name": "HHSRegionName",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "StateFIPSCode",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "StateName",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "LocationTypeDescription",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "LocationSettingDescription",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            }
+          ]
+        },
+        {
+          "name": "dim_schedule",
+          "type": "TableType.MANAGED",
+          "comment": "Created by the file upload UI",
+          "columns": [
+            {
+              "name": "ScheduleID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "OperatingScheduleID",
+              "type": "ColumnTypeName.LONG",
+              "comment": null
+            },
+            {
+              "name": "OperationalScheduleDescription",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "OperatingCalendarKey",
+              "type": "ColumnTypeName.LONG",
+              "comment": null
+            },
+            {
+              "name": "OperatingCalendar",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "OperatingHoursPerWeek",
+              "type": "ColumnTypeName.DOUBLE",
+              "comment": null
+            }
+          ]
+        },
+        {
+          "name": "dim_status",
+          "type": "TableType.MANAGED",
+          "comment": "Created by the file upload UI",
+          "columns": [
+            {
+              "name": "StatusID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "StatusCode",
+              "type": "ColumnTypeName.LONG",
+              "comment": null
+            },
+            {
+              "name": "StatusDescription",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            }
+          ]
+        },
+        {
+          "name": "fact_health_center_schedule",
+          "type": "TableType.MANAGED",
+          "comment": "Created by the file upload UI",
+          "columns": [
+            {
+              "name": "FactScheduleKey",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "SourceRowID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "HealthCenterID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "LocationID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "StatusID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "ScheduleID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "DateID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "OperatingHoursPerWeek",
+              "type": "ColumnTypeName.DOUBLE",
+              "comment": null
+            },
+            {
+              "name": "ScheduleCount",
+              "type": "ColumnTypeName.LONG",
+              "comment": null
+            }
+          ]
+        },
+        {
+          "name": "fact_health_center_site",
+          "type": "TableType.MANAGED",
+          "comment": "Created by the file upload UI",
+          "columns": [
+            {
+              "name": "FactSiteKey",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "SourceRowID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "HealthCenterID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "LocationID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "StatusID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "ScheduleID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "DateID",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "SiteCount",
+              "type": "ColumnTypeName.LONG",
+              "comment": null
+            },
+            {
+              "name": "SiteName",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "MedicareBillingNumber",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            },
+            {
+              "name": "NPINumber",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            }
+          ]
+        },
+        {
+          "name": "web_overview_cache",
+          "type": "TableType.MANAGED",
+          "comment": null,
+          "columns": [
+            {
+              "name": "overview_json",
+              "type": "ColumnTypeName.STRING",
+              "comment": null
+            }
+          ]
+        }
+      ],
+      "views": []
+    },
+    {
+      "name": "silver",
+      "tables": [],
+      "views": []
+    }
+  ],
+  "volumes": [
+    {
+      "schema": "default",
+      "name": "raw_data",
+      "type": "VolumeType.MANAGED"
+    },
+    {
+      "schema": "gold",
+      "name": "analysisdata",
+      "type": "VolumeType.MANAGED"
+    },
+    {
+      "schema": "gold",
+      "name": "reference_doc",
+      "type": "VolumeType.MANAGED"
+    },
+    {
+      "schema": "gold",
+      "name": "web_exports",
+      "type": "VolumeType.MANAGED"
+    }
+  ]
+}

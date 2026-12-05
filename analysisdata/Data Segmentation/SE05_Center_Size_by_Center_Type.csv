@@ -1,0 +1,10 @@
+﻿HealthCenterTypeDescription,CenterSize,TotalHealthCenters,PercentageWithinCenterType
+Administrative,Small,594,84.98
+Administrative,Medium,91,13.02
+Administrative,Large,14,2.00
+Administrative/Service Delivery Site,Small,845,91.65
+Administrative/Service Delivery Site,Medium,69,7.48
+Administrative/Service Delivery Site,Large,8,0.87
+Service Delivery Site,Small,316,21.09
+Service Delivery Site,Medium,446,29.77
+Service Delivery Site,Large,736,49.13

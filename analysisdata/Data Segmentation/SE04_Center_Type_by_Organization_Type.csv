@@ -1,0 +1,24 @@
+﻿HealthCenterTypeDescription,GranteeOrganizationType,TotalHealthCenters,PercentageWithinCenterType
+Administrative,"Corporate Entity, Federal Tax Exempt",585,83.69
+Administrative,U.S. Government Entity,46,6.58
+Administrative,NA,44,6.29
+Administrative,Other,16,2.29
+Administrative,"Corporate Entity, Not Federal Tax Exempt",4,0.57
+Administrative,Foreign Government,2,0.29
+Administrative,Partnership,1,0.14
+Administrative,International Organization,1,0.14
+Administrative/Service Delivery Site,"Corporate Entity, Federal Tax Exempt",764,82.86
+Administrative/Service Delivery Site,NA,80,8.68
+Administrative/Service Delivery Site,U.S. Government Entity,53,5.75
+Administrative/Service Delivery Site,Other,15,1.63
+Administrative/Service Delivery Site,"Corporate Entity, Not Federal Tax Exempt",6,0.65
+Administrative/Service Delivery Site,International Organization,2,0.22
+Administrative/Service Delivery Site,Foreign Government,2,0.22
+Service Delivery Site,"Corporate Entity, Federal Tax Exempt",1215,81.11
+Service Delivery Site,NA,135,9.01
+Service Delivery Site,U.S. Government Entity,103,6.88
+Service Delivery Site,Other,30,2.00
+Service Delivery Site,"Corporate Entity, Not Federal Tax Exempt",9,0.60
+Service Delivery Site,Foreign Government,3,0.20
+Service Delivery Site,International Organization,2,0.13
+Service Delivery Site,Partnership,1,0.07

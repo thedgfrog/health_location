@@ -1,0 +1,3684 @@
+{
+  "datasets": [
+    {
+      "name": "8a3cb386",
+      "displayName": "health_location",
+      "queryLines": [
+        ""
+      ],
+      "catalog": "healthcare_location",
+      "schema": "gold"
+    },
+    {
+      "name": "dim_location",
+      "displayName": "Dim Location",
+      "config": {
+        "version": "1.1",
+        "source": "healthcare_location.gold.dim_location",
+        "comment": "Location dimension with site address, geo coordinates, county, state and HHS region",
+        "dimensions": [
+          {
+            "name": "LocationID",
+            "expr": "LocationID"
+          },
+          {
+            "name": "SiteAddress",
+            "expr": "SiteAddress"
+          },
+          {
+            "name": "SiteCity",
+            "expr": "SiteCity"
+          },
+          {
+            "name": "StateAbbreviation",
+            "expr": "StateAbbreviation"
+          },
+          {
+            "name": "PostalCode",
+            "expr": "PostalCode"
+          },
+          {
+            "name": "TelephoneNumber",
+            "expr": "TelephoneNumber"
+          },
+          {
+            "name": "WebAddress",
+            "expr": "WebAddress"
+          },
+          {
+            "name": "Longitude",
+            "expr": "Longitude"
+          },
+          {
+            "name": "Latitude",
+            "expr": "Latitude"
+          },
+          {
+            "name": "CountyName",
+            "expr": "CountyName"
+          },
+          {
+            "name": "HHSRegionName",
+            "expr": "HHSRegionName"
+          },
+          {
+            "name": "StateFIPSCode",
+            "expr": "StateFIPSCode"
+          },
+          {
+            "name": "StateName",
+            "expr": "StateName"
+          },
+          {
+            "name": "LocationTypeDescription",
+            "expr": "LocationTypeDescription"
+          },
+          {
+            "name": "LocationSettingDescription",
+            "expr": "LocationSettingDescription"
+          }
+        ]
+      }
+    },
+    {
+      "name": "dim_status",
+      "displayName": "Dim Status",
+      "config": {
+        "version": "1.1",
+        "source": "healthcare_location.gold.dim_status",
+        "comment": "Status dimension for healthcare centers and locations",
+        "dimensions": [
+          {
+            "name": "StatusID",
+            "expr": "StatusID"
+          },
+          {
+            "name": "StatusCode",
+            "expr": "StatusCode"
+          },
+          {
+            "name": "StatusDescription",
+            "expr": "StatusDescription"
+          }
+        ]
+      }
+    },
+    {
+      "name": "dim_schedule",
+      "displayName": "Dim Schedule",
+      "config": {
+        "version": "1.1",
+        "source": "healthcare_location.gold.dim_schedule",
+        "comment": "Operating schedule dimension",
+        "dimensions": [
+          {
+            "name": "ScheduleID",
+            "expr": "ScheduleID"
+          },
+          {
+            "name": "OperationalScheduleDescription",
+            "expr": "OperationalScheduleDescription"
+          },
+          {
+            "name": "OperatingCalendar",
+            "expr": "OperatingCalendar"
+          },
+          {
+            "name": "OperatingHoursPerWeek",
+            "expr": "OperatingHoursPerWeek"
+          }
+        ]
+      }
+    },
+    {
+      "name": "dim_health_center",
+      "displayName": "Dim Health Center",
+      "config": {
+        "version": "1.1",
+        "source": "healthcare_location.gold.dim_health_center",
+        "comment": "Healthcare center dimension (name, type, operator, organization address)",
+        "dimensions": [
+          {
+            "name": "HealthCenterID",
+            "expr": "HealthCenterID"
+          },
+          {
+            "name": "HealthCenterNumber",
+            "expr": "HealthCenterNumber"
+          },
+          {
+            "name": "HealthCenterName",
+            "expr": "HealthCenterName"
+          },
+          {
+            "name": "HealthCenterType",
+            "expr": "HealthCenterType"
+          },
+          {
+            "name": "HealthCenterTypeDescription",
+            "expr": "HealthCenterTypeDescription"
+          },
+          {
+            "name": "OperatorDescription",
+            "expr": "OperatorDescription"
+          },
+          {
+            "name": "OrganizationStreetAddress",
+            "expr": "OrganizationStreetAddress"
+          },
+          {
+            "name": "OrganizationCity",
+            "expr": "OrganizationCity"
+          },
+          {
+            "name": "OrganizationState",
+            "expr": "OrganizationState"
+          },
+          {
+            "name": "GranteeOrganizationType",
+            "expr": "GranteeOrganizationType"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fact_schedule",
+      "displayName": "Fact Health Center Schedule",
+      "config": {
+        "source": "healthcare_location.gold.fact_health_center_schedule",
+        "measures": [
+          {
+            "name": "schedule_records",
+            "expr": "COUNT(1)"
+          },
+          {
+            "name": "scheduled_count",
+            "expr": "SUM(`ScheduleCount`)"
+          },
+          {
+            "name": "total_operating_hours",
+            "expr": "SUM(`OperatingHoursPerWeek`)"
+          },
+          {
+            "name": "health_center_count",
+            "expr": "COUNT(DISTINCT `HealthCenterID`)"
+          },
+          {
+            "name": "location_count",
+            "expr": "COUNT(DISTINCT `LocationID`)"
+          }
+        ],
+        "version": "1.1",
+        "comment": "Schedule fact grain - one row per health center, location, status, schedule and date combination",
+        "dimensions": [
+          {
+            "name": "HealthCenterID",
+            "expr": "HealthCenterID"
+          },
+          {
+            "name": "LocationID",
+            "expr": "LocationID"
+          },
+          {
+            "name": "StatusID",
+            "expr": "StatusID"
+          },
+          {
+            "name": "ScheduleID",
+            "expr": "ScheduleID"
+          },
+          {
+            "name": "DateID",
+            "expr": "DateID"
+          }
+        ]
+      }
+    },
+    {
+      "name": "dim_date",
+      "displayName": "Dim Date",
+      "config": {
+        "version": "1.1",
+        "source": "healthcare_location.gold.dim_date",
+        "comment": "Date dimension from the healthcare data warehouse",
+        "dimensions": [
+          {
+            "name": "DateID",
+            "expr": "DateID"
+          },
+          {
+            "name": "FullDate",
+            "expr": "FullDate"
+          },
+          {
+            "name": "Day",
+            "expr": "Day"
+          },
+          {
+            "name": "Month",
+            "expr": "Month"
+          },
+          {
+            "name": "QuarterNumber",
+            "expr": "QuarterNumber"
+          },
+          {
+            "name": "Year",
+            "expr": "Year"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pipeline_keys",
+      "displayName": "Pipeline Keys",
+      "queryLines": [
+        "SELECT\n",
+        "  'DimDate' AS table_name,\n",
+        "  'Dimension' AS layer,\n",
+        "  'DateID' AS primary_key,\n",
+        "  '—' AS foreign_keys,\n",
+        "  'One row per calendar date' AS grain\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'DimHealthCenter',\n",
+        "  'Dimension',\n",
+        "  'HealthCenterID',\n",
+        "  '—',\n",
+        "  'One row per health center'\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'DimLocation',\n",
+        "  'Dimension',\n",
+        "  'LocationID',\n",
+        "  '—',\n",
+        "  'One row per site location'\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'DimSchedule',\n",
+        "  'Dimension',\n",
+        "  'ScheduleID',\n",
+        "  '—',\n",
+        "  'One row per operating schedule'\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'DimStatus',\n",
+        "  'Dimension',\n",
+        "  'StatusID',\n",
+        "  '—',\n",
+        "  'One row per status'\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'FactHealthCenterSchedule',\n",
+        "  'Fact',\n",
+        "  'FactScheduleKey',\n",
+        "  'HealthCenterID → DimHealthCenter, LocationID → DimLocation, StatusID → DimStatus, ScheduleID → DimSchedule, DateID → DimDate',\n",
+        "  'One row per center-location-status-schedule-date'"
+      ]
+    },
+    {
+      "name": "pipeline_diagram",
+      "displayName": "Pipeline Diagram",
+      "queryLines": [
+        "SELECT\n",
+        "  'node' AS kind,\n",
+        "  'Source Data' AS label,\n",
+        "  'health center source extracts' AS detail,\n",
+        "  '#2375A8' AS color,\n",
+        "  2.0 AS node_x,\n",
+        "  47.0 AS node_y,\n",
+        "  16.0 AS x_end,\n",
+        "  53.0 AS y_end,\n",
+        "  9.0 AS mid_x,\n",
+        "  50.0 AS mid_y,\n",
+        "  CAST(NULL AS DOUBLE) AS from_x,\n",
+        "  CAST(NULL AS DOUBLE) AS from_y,\n",
+        "  CAST(NULL AS DOUBLE) AS to_x,\n",
+        "  CAST(NULL AS DOUBLE) AS to_y\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'node',\n",
+        "  'Data Cleaning',\n",
+        "  'validate & standardize',\n",
+        "  '#2375A8',\n",
+        "  20.0,\n",
+        "  47.0,\n",
+        "  34.0,\n",
+        "  53.0,\n",
+        "  27.0,\n",
+        "  50.0,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'node',\n",
+        "  'DimDate',\n",
+        "  'PK: DateID',\n",
+        "  '#52A870',\n",
+        "  40.0,\n",
+        "  5.0,\n",
+        "  54.0,\n",
+        "  11.0,\n",
+        "  47.0,\n",
+        "  8.0,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'node',\n",
+        "  'DimHealthCenter',\n",
+        "  'PK: HealthCenterID',\n",
+        "  '#52A870',\n",
+        "  40.0,\n",
+        "  19.0,\n",
+        "  54.0,\n",
+        "  25.0,\n",
+        "  47.0,\n",
+        "  22.0,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'node',\n",
+        "  'DimLocation',\n",
+        "  'PK: LocationID',\n",
+        "  '#52A870',\n",
+        "  40.0,\n",
+        "  33.0,\n",
+        "  54.0,\n",
+        "  39.0,\n",
+        "  47.0,\n",
+        "  36.0,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'node',\n",
+        "  'DimSchedule',\n",
+        "  'PK: ScheduleID',\n",
+        "  '#52A870',\n",
+        "  40.0,\n",
+        "  47.0,\n",
+        "  54.0,\n",
+        "  53.0,\n",
+        "  47.0,\n",
+        "  50.0,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'node',\n",
+        "  'DimStatus',\n",
+        "  'PK: StatusID',\n",
+        "  '#52A870',\n",
+        "  40.0,\n",
+        "  61.0,\n",
+        "  54.0,\n",
+        "  67.0,\n",
+        "  47.0,\n",
+        "  64.0,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'node',\n",
+        "  'FactHealthCenterSchedule',\n",
+        "  'PK: FactScheduleKey, 5 FKs',\n",
+        "  '#C85070',\n",
+        "  60.0,\n",
+        "  33.0,\n",
+        "  74.0,\n",
+        "  39.0,\n",
+        "  67.0,\n",
+        "  36.0,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'node',\n",
+        "  'Data Warehouse',\n",
+        "  'healthcare_location.gold',\n",
+        "  '#2375A8',\n",
+        "  78.0,\n",
+        "  47.0,\n",
+        "  92.0,\n",
+        "  53.0,\n",
+        "  85.0,\n",
+        "  50.0,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'node',\n",
+        "  'Analytics Dashboard',\n",
+        "  'this dashboard',\n",
+        "  '#2375A8',\n",
+        "  96.0,\n",
+        "  47.0,\n",
+        "  110.0,\n",
+        "  53.0,\n",
+        "  103.0,\n",
+        "  50.0,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'edge',\n",
+        "  'extract',\n",
+        "  '',\n",
+        "  '#7A8A99',\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  18.0,\n",
+        "  48.0,\n",
+        "  16.0,\n",
+        "  50.0,\n",
+        "  20.0,\n",
+        "  50.0\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'edge',\n",
+        "  'conform',\n",
+        "  '',\n",
+        "  '#7A8A99',\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  37.0,\n",
+        "  28.0,\n",
+        "  34.0,\n",
+        "  50.0,\n",
+        "  40.0,\n",
+        "  8.0\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'edge',\n",
+        "  'conform',\n",
+        "  '',\n",
+        "  '#7A8A99',\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  37.0,\n",
+        "  35.0,\n",
+        "  34.0,\n",
+        "  50.0,\n",
+        "  40.0,\n",
+        "  22.0\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'edge',\n",
+        "  'conform',\n",
+        "  '',\n",
+        "  '#7A8A99',\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  37.0,\n",
+        "  42.0,\n",
+        "  34.0,\n",
+        "  50.0,\n",
+        "  40.0,\n",
+        "  36.0\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'edge',\n",
+        "  'conform',\n",
+        "  '',\n",
+        "  '#7A8A99',\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  37.0,\n",
+        "  49.0,\n",
+        "  34.0,\n",
+        "  50.0,\n",
+        "  40.0,\n",
+        "  50.0\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'edge',\n",
+        "  'conform',\n",
+        "  '',\n",
+        "  '#7A8A99',\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  37.0,\n",
+        "  56.0,\n",
+        "  34.0,\n",
+        "  50.0,\n",
+        "  40.0,\n",
+        "  64.0\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'edge',\n",
+        "  'DateID (FK)',\n",
+        "  '',\n",
+        "  '#7A8A99',\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  57.0,\n",
+        "  21.0,\n",
+        "  54.0,\n",
+        "  8.0,\n",
+        "  60.0,\n",
+        "  36.0\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'edge',\n",
+        "  'HealthCenterID (FK)',\n",
+        "  '',\n",
+        "  '#7A8A99',\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  57.0,\n",
+        "  27.0,\n",
+        "  54.0,\n",
+        "  22.0,\n",
+        "  60.0,\n",
+        "  36.0\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'edge',\n",
+        "  'LocationID (FK)',\n",
+        "  '',\n",
+        "  '#7A8A99',\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  57.0,\n",
+        "  34.0,\n",
+        "  54.0,\n",
+        "  36.0,\n",
+        "  60.0,\n",
+        "  36.0\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'edge',\n",
+        "  'ScheduleID (FK)',\n",
+        "  '',\n",
+        "  '#7A8A99',\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  57.0,\n",
+        "  42.0,\n",
+        "  54.0,\n",
+        "  50.0,\n",
+        "  60.0,\n",
+        "  36.0\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'edge',\n",
+        "  'StatusID (FK)',\n",
+        "  '',\n",
+        "  '#7A8A99',\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  57.0,\n",
+        "  49.0,\n",
+        "  54.0,\n",
+        "  64.0,\n",
+        "  60.0,\n",
+        "  36.0\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'edge',\n",
+        "  'load',\n",
+        "  '',\n",
+        "  '#7A8A99',\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  76.0,\n",
+        "  42.0,\n",
+        "  74.0,\n",
+        "  36.0,\n",
+        "  78.0,\n",
+        "  50.0\n",
+        "UNION ALL\n",
+        "SELECT\n",
+        "  'edge',\n",
+        "  'query & publish',\n",
+        "  '',\n",
+        "  '#7A8A99',\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  NULL,\n",
+        "  94.0,\n",
+        "  48.0,\n",
+        "  92.0,\n",
+        "  50.0,\n",
+        "  96.0,\n",
+        "  50.0"
+      ]
+    },
+    {
+      "name": "dq_missing_records",
+      "displayName": "DQ Missing Operating Hours Records",
+      "queryLines": [
+        "SELECT\n",
+        "  SUM(\n",
+        "    CASE\n",
+        "      WHEN OperatingHoursPerWeek IS NULL THEN 1\n",
+        "      ELSE 0\n",
+        "    END\n",
+        "  ) AS missing_records,\n",
+        "  COUNT(*) AS total_records\n",
+        "FROM\n",
+        "  healthcare_location.gold.fact_health_center_schedule"
+      ]
+    },
+    {
+      "name": "dq_missing_by_year",
+      "displayName": "DQ Missing Pct by Year",
+      "queryLines": [
+        "SELECT\n",
+        "  make_date(d.Year, 1, 1) AS year,\n",
+        "  ROUND(\n",
+        "    100.0\n",
+        "      * SUM(\n",
+        "        CASE\n",
+        "          WHEN f.OperatingHoursPerWeek IS NULL THEN 1\n",
+        "          ELSE 0\n",
+        "        END\n",
+        "      )\n",
+        "      / COUNT(*),\n",
+        "    2\n",
+        "  ) AS missing_pct\n",
+        "FROM\n",
+        "  healthcare_location.gold.fact_health_center_schedule f\n",
+        "    JOIN healthcare_location.gold.dim_date d\n",
+        "      ON f.DateID = d.DateID\n",
+        "GROUP BY\n",
+        "  d.Year\n",
+        "ORDER BY\n",
+        "  d.Year"
+      ]
+    },
+    {
+      "name": "dq_records_2024",
+      "displayName": "DQ Records 2024 vs 2023",
+      "queryLines": [
+        "SELECT\n",
+        "  SUM(\n",
+        "    CASE\n",
+        "      WHEN d.Year = 2024 THEN 1\n",
+        "      ELSE 0\n",
+        "    END\n",
+        "  ) AS records_2024,\n",
+        "  SUM(\n",
+        "    CASE\n",
+        "      WHEN d.Year = 2023 THEN 1\n",
+        "      ELSE 0\n",
+        "    END\n",
+        "  ) AS records_2023\n",
+        "FROM\n",
+        "  healthcare_location.gold.fact_health_center_schedule f\n",
+        "    JOIN healthcare_location.gold.dim_date d\n",
+        "      ON f.DateID = d.DateID\n",
+        "WHERE\n",
+        "  d.Year IN (2023, 2024)"
+      ]
+    },
+    {
+      "name": "top20_centers_avg_hours",
+      "displayName": "Top 20 Centers Avg Operating Hours",
+      "queryLines": [
+        "SELECT\n",
+        "  hc.HealthCenterName AS center_name,\n",
+        "  ROUND(AVG(f.OperatingHoursPerWeek), 1) AS avg_hours\n",
+        "FROM\n",
+        "  healthcare_location.gold.fact_health_center_schedule f\n",
+        "    JOIN healthcare_location.gold.dim_health_center hc\n",
+        "      ON f.HealthCenterID = hc.HealthCenterID\n",
+        "GROUP BY\n",
+        "  hc.HealthCenterName\n",
+        "HAVING\n",
+        "  AVG(f.OperatingHoursPerWeek) IS NOT NULL\n",
+        "ORDER BY\n",
+        "  avg_hours DESC,\n",
+        "  center_name\n",
+        "LIMIT 20"
+      ]
+    },
+    {
+      "name": "dq_hours_bands",
+      "displayName": "DQ Operating Hours Bands",
+      "queryLines": [
+        "SELECT\n",
+        "  CASE\n",
+        "    WHEN OperatingHoursPerWeek IS NULL THEN 'Missing/Unknown'\n",
+        "    WHEN OperatingHoursPerWeek < 40 THEN '0–39 hours'\n",
+        "    WHEN OperatingHoursPerWeek < 80 THEN '40–79 hours'\n",
+        "    WHEN OperatingHoursPerWeek < 120 THEN '80–119 hours'\n",
+        "    WHEN OperatingHoursPerWeek < 168 THEN '120–167 hours'\n",
+        "    ELSE '168 hours (24/7)'\n",
+        "  END AS hours_band,\n",
+        "  COUNT(*) AS schedule_records\n",
+        "FROM\n",
+        "  healthcare_location.gold.fact_health_center_schedule\n",
+        "GROUP BY\n",
+        "  1\n",
+        "ORDER BY\n",
+        "  1"
+      ]
+    },
+    {
+      "name": "dq_centers_missing",
+      "displayName": "DQ Centers Missing Hours",
+      "queryLines": [
+        "SELECT\n",
+        "  SUM(\n",
+        "    CASE\n",
+        "      WHEN missing_cnt = total_cnt THEN 1\n",
+        "      ELSE 0\n",
+        "    END\n",
+        "  ) AS centers_all_missing,\n",
+        "  COUNT(*) AS centers_with_missing\n",
+        "FROM\n",
+        "  (\n",
+        "    SELECT\n",
+        "      HealthCenterID,\n",
+        "      SUM(\n",
+        "        CASE\n",
+        "          WHEN OperatingHoursPerWeek IS NULL THEN 1\n",
+        "          ELSE 0\n",
+        "        END\n",
+        "      ) AS missing_cnt,\n",
+        "      COUNT(*) AS total_cnt\n",
+        "    FROM\n",
+        "      healthcare_location.gold.fact_health_center_schedule\n",
+        "    GROUP BY\n",
+        "      HealthCenterID\n",
+        "  )"
+      ]
+    },
+    {
+      "name": "site_identifiers",
+      "displayName": "Site Identifiers (Medicare/NPI)",
+      "queryLines": [
+        "SELECT\n",
+        "  LocationID,\n",
+        "  MAX(SiteName) AS site_name,\n",
+        "  MAX(MedicareBillingNumber) AS medicare_billing_number,\n",
+        "  MAX(NPINumber) AS npi_number\n",
+        "FROM\n",
+        "  healthcare_location.gold.fact_health_center_site\n",
+        "GROUP BY\n",
+        "  LocationID"
+      ]
+    },
+    {
+      "name": "center_hours_consistency",
+      "displayName": "Center Hours Consistency (Avg vs StdDev)",
+      "queryLines": [
+        "SELECT\n",
+        "  hc.HealthCenterName AS center_name,\n",
+        "  ROUND(AVG(f.OperatingHoursPerWeek), 2) AS avg_hours,\n",
+        "  ROUND(STDDEV(f.OperatingHoursPerWeek), 2) AS std_hours\n",
+        "FROM\n",
+        "  healthcare_location.gold.fact_health_center_schedule f\n",
+        "    JOIN healthcare_location.gold.dim_health_center hc\n",
+        "      ON f.HealthCenterID = hc.HealthCenterID\n",
+        "GROUP BY\n",
+        "  hc.HealthCenterName\n",
+        "HAVING\n",
+        "  COUNT(f.OperatingHoursPerWeek) > 1\n",
+        "  AND STDDEV(f.OperatingHoursPerWeek) IS NOT NULL"
+      ]
+    },
+    {
+      "name": "site_id_coverage",
+      "displayName": "Site Identifier Coverage (NPI/Medicare)",
+      "queryLines": [
+        "SELECT\n",
+        "  COUNT(DISTINCT LocationID) AS total_locations,\n",
+        "  COUNT(DISTINCT\n",
+        "    CASE\n",
+        "      WHEN NPINumber IS NOT NULL THEN LocationID\n",
+        "    END\n",
+        "  ) AS locations_with_npi,\n",
+        "  COUNT(DISTINCT\n",
+        "    CASE\n",
+        "      WHEN MedicareBillingNumber IS NOT NULL THEN LocationID\n",
+        "    END\n",
+        "  ) AS locations_with_medicare,\n",
+        "  ROUND(\n",
+        "    100.0\n",
+        "      * COUNT(DISTINCT\n",
+        "        CASE\n",
+        "          WHEN NPINumber IS NOT NULL THEN LocationID\n",
+        "        END\n",
+        "      )\n",
+        "      / COUNT(DISTINCT LocationID),\n",
+        "    1\n",
+        "  ) AS npi_pct,\n",
+        "  ROUND(\n",
+        "    100.0\n",
+        "      * COUNT(DISTINCT\n",
+        "        CASE\n",
+        "          WHEN MedicareBillingNumber IS NOT NULL THEN LocationID\n",
+        "        END\n",
+        "      )\n",
+        "      / COUNT(DISTINCT LocationID),\n",
+        "    1\n",
+        "  ) AS medicare_pct\n",
+        "FROM\n",
+        "  healthcare_location.gold.fact_health_center_site"
+      ]
+    },
+    {
+      "name": "fact_cross_summary",
+      "displayName": "Cross-Fact Join Summary (site × schedule)",
+      "queryLines": [
+        "SELECT\n",
+        "  COUNT(*) AS joined_rows,\n",
+        "  SUM(\n",
+        "    CASE\n",
+        "      WHEN fs.SiteCount = fsc.ScheduleCount THEN 1\n",
+        "      ELSE 0\n",
+        "    END\n",
+        "  ) AS matched_counts,\n",
+        "  SUM(\n",
+        "    CASE\n",
+        "      WHEN fs.SiteCount <> fsc.ScheduleCount THEN 1\n",
+        "      ELSE 0\n",
+        "    END\n",
+        "  ) AS mismatched_counts\n",
+        "FROM\n",
+        "  healthcare_location.gold.fact_health_center_site fs\n",
+        "    JOIN healthcare_location.gold.fact_health_center_schedule fsc\n",
+        "      ON fs.SourceRowID = fsc.SourceRowID"
+      ]
+    },
+    {
+      "name": "fact_cross_by_year",
+      "displayName": "Cross-Fact Reconciliation by Year",
+      "queryLines": [
+        "SELECT\n",
+        "  make_date(d.Year, 1, 1) AS year,\n",
+        "  COUNT(*) AS joined_rows,\n",
+        "  SUM(fs.SiteCount) AS site_count,\n",
+        "  SUM(fsc.ScheduleCount) AS schedule_count,\n",
+        "  SUM(fs.SiteCount) - SUM(fsc.ScheduleCount) AS delta\n",
+        "FROM\n",
+        "  healthcare_location.gold.fact_health_center_site fs\n",
+        "    JOIN healthcare_location.gold.fact_health_center_schedule fsc\n",
+        "      ON fs.SourceRowID = fsc.SourceRowID\n",
+        "    JOIN healthcare_location.gold.dim_date d\n",
+        "      ON fs.DateID = d.DateID\n",
+        "GROUP BY\n",
+        "  d.Year\n",
+        "ORDER BY\n",
+        "  d.Year"
+      ]
+    }
+  ],
+  "relationshipGraphs": [
+    {
+      "sources": [
+        {
+          "name": "health_location",
+          "datasetName": "8a3cb386"
+        },
+        {
+          "name": "Dim_Location",
+          "datasetName": "dim_location"
+        },
+        {
+          "name": "Dim_Status",
+          "datasetName": "dim_status"
+        },
+        {
+          "name": "Dim_Schedule",
+          "datasetName": "dim_schedule"
+        },
+        {
+          "name": "Dim_Health_Center",
+          "datasetName": "dim_health_center"
+        },
+        {
+          "name": "Fact_Health_Center_Schedule",
+          "datasetName": "fact_schedule"
+        },
+        {
+          "name": "Dim_Date",
+          "datasetName": "dim_date"
+        },
+        {
+          "name": "Pipeline_Keys",
+          "datasetName": "pipeline_keys"
+        },
+        {
+          "name": "Pipeline_Diagram",
+          "datasetName": "pipeline_diagram"
+        },
+        {
+          "name": "DQ_Missing_Operating_Hours_Records",
+          "datasetName": "dq_missing_records"
+        },
+        {
+          "name": "DQ_Missing_Pct_by_Year",
+          "datasetName": "dq_missing_by_year"
+        },
+        {
+          "name": "DQ_Records_2024_vs_2023",
+          "datasetName": "dq_records_2024"
+        },
+        {
+          "name": "Top_20_Centers_Avg_Operating_Hours",
+          "datasetName": "top20_centers_avg_hours"
+        },
+        {
+          "name": "DQ_Operating_Hours_Bands",
+          "datasetName": "dq_hours_bands"
+        },
+        {
+          "name": "DQ_Centers_Missing_Hours",
+          "datasetName": "dq_centers_missing"
+        },
+        {
+          "name": "Site_Identifiers_MedicareNPI",
+          "datasetName": "site_identifiers"
+        },
+        {
+          "name": "Center_Hours_Consistency_Avg_vs_StdDev",
+          "datasetName": "center_hours_consistency"
+        },
+        {
+          "name": "Site_Identifier_Coverage_NPIMedicare",
+          "datasetName": "site_id_coverage"
+        }
+      ],
+      "relationships": [
+        {
+          "name": "relationship_0",
+          "from": "Fact_Health_Center_Schedule",
+          "to": "Dim_Health_Center",
+          "on": "`Fact_Health_Center_Schedule`.`HealthCenterID` = `Dim_Health_Center`.`HealthCenterID`",
+          "cardinality": "CARDINALITY_MANY_TO_ONE"
+        },
+        {
+          "name": "relationship_1",
+          "from": "Fact_Health_Center_Schedule",
+          "to": "Dim_Location",
+          "on": "`Fact_Health_Center_Schedule`.`LocationID` = `Dim_Location`.`LocationID`",
+          "cardinality": "CARDINALITY_MANY_TO_ONE"
+        },
+        {
+          "name": "relationship_2",
+          "from": "Fact_Health_Center_Schedule",
+          "to": "Dim_Status",
+          "on": "`Fact_Health_Center_Schedule`.`StatusID` = `Dim_Status`.`StatusID`",
+          "cardinality": "CARDINALITY_MANY_TO_ONE"
+        },
+        {
+          "name": "relationship_3",
+          "from": "Fact_Health_Center_Schedule",
+          "to": "Dim_Schedule",
+          "on": "`Fact_Health_Center_Schedule`.`ScheduleID` = `Dim_Schedule`.`ScheduleID`",
+          "cardinality": "CARDINALITY_MANY_TO_ONE"
+        },
+        {
+          "name": "relationship_4",
+          "from": "Fact_Health_Center_Schedule",
+          "to": "Dim_Date",
+          "on": "`Fact_Health_Center_Schedule`.`DateID` = `Dim_Date`.`DateID`",
+          "cardinality": "CARDINALITY_MANY_TO_ONE"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "cc962c9e",
+      "displayName": "Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "kpi_total_centers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`health_center_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Healthcare Centers"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__health_center_count)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_total_locations",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__location_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`location_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Healthcare Locations"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__location_count)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_schedule_records",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__schedule_records)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`schedule_records`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Health Center Schedules"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__schedule_records)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_scheduled_count",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__scheduled_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`scheduled_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Scheduled Appointments"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__scheduled_count)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "pie_status",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`health_center_count`)"
+                    },
+                    {
+                      "name": "Dim_Status__StatusDescription",
+                      "expression": "`Dim_Status`.`StatusDescription`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Active vs Inactive Centers"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Dim_Status__StatusDescription",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_locations_by_state",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Location__StateName",
+                      "expression": "`Dim_Location`.`StateName`"
+                    },
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__location_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`location_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Locations by Province / State"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Dim_Location__StateName",
+                  "scale": {
+                    "categorySize": {
+                      "number": 12,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__location_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 8,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "insights",
+            "spec": {
+              "verticalAlign": "top",
+              "version": 1,
+              "widgetType": "text",
+              "encodings": {
+                "text": {
+                  "fields": [],
+                  "lines": [
+                    "## Key Insights",
+                    "",
+                    "* **Coverage:** 3,119 health centers operating 16,889 site locations across 50 states and territories — every center is currently **Active**.",
+                    "* **Volume:** 126,399 scheduled records spanning 1968–2024; monthly volume peaked above 1,000 scheduled records per month in 2023–2024.",
+                    "* **Geography:** California leads with 448 centers and 2,745 locations, followed by New York (149 centers / 875 locations) and Texas (157 centers / 785 locations).",
+                    "* **Scheduling:** each center location typically reports 7 scheduled records — use the Year / Quarter filters to compare seasonality across years."
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 12,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "note_2024_partial",
+            "spec": {
+              "verticalAlign": "top",
+              "version": 1,
+              "widgetType": "text",
+              "encodings": {
+                "text": {
+                  "fields": [],
+                  "lines": [
+                    "Lưu ý: dữ liệu 2024 là extract một phần (6.377 bản ghi vs 11.676 của 2023) — các so sánh theo năm cần thận trọng."
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "geographic_analysis",
+      "displayName": "Geographic Analysis",
+      "layout": [
+        {
+          "widget": {
+            "name": "hc_map",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Status__StatusDescription",
+                      "expression": "`Dim_Status`.`StatusDescription`"
+                    },
+                    {
+                      "name": "Dim_Location__Latitude",
+                      "expression": "`Dim_Location`.`Latitude`"
+                    },
+                    {
+                      "name": "Dim_Location__Longitude",
+                      "expression": "`Dim_Location`.`Longitude`"
+                    },
+                    {
+                      "name": "Dim_Health_Center__HealthCenterName",
+                      "expression": "`Dim_Health_Center`.`HealthCenterName`"
+                    },
+                    {
+                      "name": "Dim_Location__SiteAddress",
+                      "expression": "`Dim_Location`.`SiteAddress`"
+                    },
+                    {
+                      "name": "Dim_Location__SiteCity",
+                      "expression": "`Dim_Location`.`SiteCity`"
+                    },
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__scheduled_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`scheduled_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Healthcare Center Locations Map"
+              },
+              "version": 2,
+              "widgetType": "symbol-map",
+              "encodings": {
+                "coordinates": {
+                  "coordinateType": "longitude-latitude",
+                  "latitude": {
+                    "fieldName": "Dim_Location__Latitude"
+                  },
+                  "longitude": {
+                    "fieldName": "Dim_Location__Longitude"
+                  }
+                },
+                "color": {
+                  "fieldName": "Dim_Status__StatusDescription",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "size": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__scheduled_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "extra": [
+                  {
+                    "fieldName": "Dim_Health_Center__HealthCenterName",
+                    "displayName": "Health Center"
+                  },
+                  {
+                    "fieldName": "Dim_Status__StatusDescription",
+                    "displayName": "Status"
+                  },
+                  {
+                    "fieldName": "Dim_Location__SiteAddress",
+                    "displayName": "Address"
+                  },
+                  {
+                    "fieldName": "Dim_Location__SiteCity",
+                    "displayName": "City"
+                  },
+                  {
+                    "fieldName": "measure(Fact_Health_Center_Schedule__scheduled_count)",
+                    "displayName": "Scheduled Count"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "density_map",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`health_center_count`)"
+                    },
+                    {
+                      "name": "Dim_Location__StateName",
+                      "expression": "`Dim_Location`.`StateName`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Healthcare Center Density by State"
+              },
+              "version": 1,
+              "widgetType": "choropleth-map",
+              "encodings": {
+                "color": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "region": {
+                  "regionType": "mapbox-v4-admin",
+                  "admin1": {
+                    "fieldName": "Dim_Location__StateName",
+                    "geographicRole": "admin1-name",
+                    "type": "field"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 7,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "coverage_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Location__StateName",
+                      "expression": "`Dim_Location`.`StateName`"
+                    },
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`health_center_count`)"
+                    },
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__location_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`location_count`)"
+                    },
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__scheduled_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`scheduled_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "State Coverage Ranking"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Dim_Location__StateName",
+                    "headerAlignment": "left"
+                  },
+                  {
+                    "fieldName": "measure(Fact_Health_Center_Schedule__health_center_count)"
+                  },
+                  {
+                    "fieldName": "measure(Fact_Health_Center_Schedule__location_count)"
+                  },
+                  {
+                    "fieldName": "measure(Fact_Health_Center_Schedule__scheduled_count)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 8,
+            "width": 5,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "healthcare_centers",
+      "displayName": "Healthcare Centers",
+      "layout": [
+        {
+          "widget": {
+            "name": "bar_centers_by_state",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Location__StateName",
+                      "expression": "`Dim_Location`.`StateName`"
+                    },
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`health_center_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Healthcare Centers by Province / State"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Dim_Location__StateName",
+                  "scale": {
+                    "categorySize": {
+                      "number": 12,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_top_cities",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Location__SiteCity",
+                      "expression": "`Dim_Location`.`SiteCity`"
+                    },
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`health_center_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Top 10 Locations with Most Healthcare Centers"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Dim_Location__SiteCity",
+                  "scale": {
+                    "categorySize": {
+                      "number": 10,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "pie_center_type",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`health_center_count`)"
+                    },
+                    {
+                      "name": "Dim_Health_Center__HealthCenterTypeDescription",
+                      "expression": "`Dim_Health_Center`.`HealthCenterTypeDescription`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Centers by Health Center Type"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Dim_Health_Center__HealthCenterTypeDescription",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_hhs_region",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Location__HHSRegionName",
+                      "expression": "`Dim_Location`.`HHSRegionName`"
+                    },
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`health_center_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Center Density by HHS Region"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Dim_Location__HHSRegionName",
+                  "scale": {
+                    "categorySize": {
+                      "number": 10,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 6,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "pivot_state_status",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Location__StateName",
+                      "expression": "`Dim_Location`.`StateName`"
+                    },
+                    {
+                      "name": "Dim_Status__StatusDescription",
+                      "expression": "`Dim_Status`.`StatusDescription`"
+                    },
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__health_center_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`health_center_count`)"
+                    }
+                  ],
+                  "cubeGroupingSets": {
+                    "sets": [
+                      {
+                        "fieldNames": [
+                          "Dim_Location__StateName"
+                        ]
+                      },
+                      {
+                        "fieldNames": [
+                          "Dim_Status__StatusDescription"
+                        ]
+                      }
+                    ]
+                  },
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`Dim_Location`.`StateName`"
+                    },
+                    {
+                      "direction": "ASC",
+                      "expression": "`Dim_Status`.`StatusDescription`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "State × Status Distribution"
+              },
+              "version": 3,
+              "widgetType": "pivot",
+              "encodings": {
+                "rows": [
+                  {
+                    "fieldName": "Dim_Location__StateName",
+                    "scale": {
+                      "type": "categorical"
+                    }
+                  }
+                ],
+                "columns": [
+                  {
+                    "fieldName": "Dim_Status__StatusDescription",
+                    "scale": {
+                      "type": "categorical"
+                    }
+                  }
+                ],
+                "cell": {
+                  "type": "single-cell",
+                  "fieldName": "measure(Fact_Health_Center_Schedule__health_center_count)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 6,
+            "width": 4,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "scheduling",
+      "displayName": "Scheduling",
+      "layout": [
+        {
+          "widget": {
+            "name": "line_monthly_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "monthly(Dim_Date__FullDate)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `Dim_Date`.`FullDate`)"
+                    },
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__scheduled_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`scheduled_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Schedule Trend by Month"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(Dim_Date__FullDate)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__scheduled_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 8,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_quarterly",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Date__Year",
+                      "expression": "`Dim_Date`.`Year`"
+                    },
+                    {
+                      "name": "Dim_Date__QuarterNumber",
+                      "expression": "`Dim_Date`.`QuarterNumber`"
+                    },
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__scheduled_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`scheduled_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Quarterly Comparison by Year"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Dim_Date__QuarterNumber",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        1,
+                        2,
+                        3,
+                        4
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__scheduled_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Dim_Date__Year",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_top_centers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Health_Center__HealthCenterName",
+                      "expression": "`Dim_Health_Center`.`HealthCenterName`"
+                    },
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__scheduled_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`scheduled_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Top 10 Centers by Scheduled Count"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Dim_Health_Center__HealthCenterName",
+                  "scale": {
+                    "categorySize": {
+                      "number": 10,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__scheduled_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "pie_schedule_types",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "measure(Fact_Health_Center_Schedule__scheduled_count)",
+                      "expression": "MEASURE(`Fact_Health_Center_Schedule`.`scheduled_count`)"
+                    },
+                    {
+                      "name": "Dim_Schedule__OperationalScheduleDescription",
+                      "expression": "`Dim_Schedule`.`OperationalScheduleDescription`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Schedule Distribution by Operating Calendar"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "measure(Fact_Health_Center_Schedule__scheduled_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Dim_Schedule__OperationalScheduleDescription",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 6,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "note_2024_partial",
+            "spec": {
+              "verticalAlign": "top",
+              "version": 1,
+              "widgetType": "text",
+              "encodings": {
+                "text": {
+                  "fields": [],
+                  "lines": [
+                    "Lưu ý: dữ liệu 2024 là extract một phần (6.377 bản ghi vs 11.676 của 2023) — các so sánh theo năm cần thận trọng."
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "data_pipeline",
+      "displayName": "Data Pipeline",
+      "layout": [
+        {
+          "widget": {
+            "name": "pipeline_diagram",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "kind",
+                      "expression": "`Pipeline_Diagram`.`kind`"
+                    },
+                    {
+                      "name": "label",
+                      "expression": "`Pipeline_Diagram`.`label`"
+                    },
+                    {
+                      "name": "detail",
+                      "expression": "`Pipeline_Diagram`.`detail`"
+                    },
+                    {
+                      "name": "color",
+                      "expression": "`Pipeline_Diagram`.`color`"
+                    },
+                    {
+                      "name": "node_x",
+                      "expression": "`Pipeline_Diagram`.`node_x`"
+                    },
+                    {
+                      "name": "node_y",
+                      "expression": "`Pipeline_Diagram`.`node_y`"
+                    },
+                    {
+                      "name": "x_end",
+                      "expression": "`Pipeline_Diagram`.`x_end`"
+                    },
+                    {
+                      "name": "y_end",
+                      "expression": "`Pipeline_Diagram`.`y_end`"
+                    },
+                    {
+                      "name": "mid_x",
+                      "expression": "`Pipeline_Diagram`.`mid_x`"
+                    },
+                    {
+                      "name": "mid_y",
+                      "expression": "`Pipeline_Diagram`.`mid_y`"
+                    },
+                    {
+                      "name": "from_x",
+                      "expression": "`Pipeline_Diagram`.`from_x`"
+                    },
+                    {
+                      "name": "from_y",
+                      "expression": "`Pipeline_Diagram`.`from_y`"
+                    },
+                    {
+                      "name": "to_x",
+                      "expression": "`Pipeline_Diagram`.`to_x`"
+                    },
+                    {
+                      "name": "to_y",
+                      "expression": "`Pipeline_Diagram`.`to_y`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": {
+                  "value": "Data Pipeline: Source → Dashboard",
+                  "fields": []
+                }
+              },
+              "jsonSpec": {
+                "spec": "{\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"databricks_query\"},\"width\":\"container\",\"height\":\"container\",\"config\":{\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"view\":{\"stroke\":\"transparent\"}},\"layer\":[{\"transform\":[{\"filter\":\"datum.kind == 'edge'\"}],\"mark\":{\"type\":\"rule\",\"strokeWidth\":1.5,\"stroke\":\"#7A8A99\"},\"encoding\":{\"x\":{\"field\":\"from_x\",\"type\":\"quantitative\",\"axis\":null},\"y\":{\"field\":\"from_y\",\"type\":\"quantitative\",\"axis\":null},\"x2\":{\"field\":\"to_x\",\"type\":\"quantitative\"},\"y2\":{\"field\":\"to_y\",\"type\":\"quantitative\"}}},{\"transform\":[{\"filter\":\"datum.kind == 'edge' && datum.label != ''\"}],\"mark\":{\"type\":\"text\",\"fontSize\":10,\"color\":{\"expr\":\"colors.textPrimary.default\"},\"align\":\"center\",\"baseline\":\"bottom\",\"dy\":-2},\"encoding\":{\"x\":{\"field\":\"mid_x\",\"type\":\"quantitative\",\"axis\":null},\"y\":{\"field\":\"mid_y\",\"type\":\"quantitative\",\"axis\":null},\"text\":{\"field\":\"label\",\"type\":\"nominal\"}}},{\"transform\":[{\"filter\":\"datum.kind == 'node'\"}],\"mark\":{\"type\":\"rect\",\"stroke\":\"#1F354B\",\"strokeWidth\":1,\"cornerRadius\":3},\"encoding\":{\"x\":{\"field\":\"node_x\",\"type\":\"quantitative\",\"axis\":null},\"y\":{\"field\":\"node_y\",\"type\":\"quantitative\",\"axis\":null},\"x2\":{\"field\":\"x_end\",\"type\":\"quantitative\"},\"y2\":{\"field\":\"y_end\",\"type\":\"quantitative\"},\"fill\":{\"field\":\"color\",\"type\":\"nominal\",\"scale\":null}}},{\"transform\":[{\"filter\":\"datum.kind == 'node'\"}],\"mark\":{\"type\":\"text\",\"fontSize\":10,\"fontWeight\":\"bold\",\"color\":\"#FFFFFF\",\"align\":\"center\",\"baseline\":\"middle\"},\"encoding\":{\"x\":{\"field\":\"mid_x\",\"type\":\"quantitative\",\"axis\":null},\"y\":{\"field\":\"mid_y\",\"type\":\"quantitative\",\"axis\":null},\"text\":{\"field\":\"label\",\"type\":\"nominal\"}}},{\"transform\":[{\"filter\":\"datum.kind == 'node' && datum.detail != ''\"}],\"mark\":{\"type\":\"text\",\"fontSize\":9,\"color\":{\"expr\":\"colors.textPrimary.default\"},\"align\":\"center\",\"baseline\":\"top\",\"dy\":2},\"encoding\":{\"x\":{\"field\":\"mid_x\",\"type\":\"quantitative\",\"axis\":null},\"y\":{\"field\":\"y_end\",\"type\":\"quantitative\",\"axis\":null},\"text\":{\"field\":\"detail\",\"type\":\"nominal\"}}}]}",
+                "type": "vega-lite"
+              },
+              "version": 1,
+              "widgetType": "custom-vega-viz",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "kind"
+                  },
+                  {
+                    "fieldName": "label"
+                  },
+                  {
+                    "fieldName": "detail"
+                  },
+                  {
+                    "fieldName": "color"
+                  },
+                  {
+                    "fieldName": "node_x"
+                  },
+                  {
+                    "fieldName": "node_y"
+                  },
+                  {
+                    "fieldName": "x_end"
+                  },
+                  {
+                    "fieldName": "y_end"
+                  },
+                  {
+                    "fieldName": "mid_x"
+                  },
+                  {
+                    "fieldName": "mid_y"
+                  },
+                  {
+                    "fieldName": "from_x"
+                  },
+                  {
+                    "fieldName": "from_y"
+                  },
+                  {
+                    "fieldName": "to_x"
+                  },
+                  {
+                    "fieldName": "to_y"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 9
+          }
+        },
+        {
+          "widget": {
+            "name": "pipeline_keys_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Pipeline_Keys__table_name",
+                      "expression": "`Pipeline_Keys`.`table_name`"
+                    },
+                    {
+                      "name": "Pipeline_Keys__layer",
+                      "expression": "`Pipeline_Keys`.`layer`"
+                    },
+                    {
+                      "name": "Pipeline_Keys__primary_key",
+                      "expression": "`Pipeline_Keys`.`primary_key`"
+                    },
+                    {
+                      "name": "Pipeline_Keys__foreign_keys",
+                      "expression": "`Pipeline_Keys`.`foreign_keys`"
+                    },
+                    {
+                      "name": "Pipeline_Keys__grain",
+                      "expression": "`Pipeline_Keys`.`grain`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Dimensional Model: Primary & Foreign Keys"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Pipeline_Keys__table_name",
+                    "headerAlignment": "left"
+                  },
+                  {
+                    "fieldName": "Pipeline_Keys__layer",
+                    "headerAlignment": "left"
+                  },
+                  {
+                    "fieldName": "Pipeline_Keys__primary_key",
+                    "headerAlignment": "left"
+                  },
+                  {
+                    "fieldName": "Pipeline_Keys__foreign_keys",
+                    "headerAlignment": "left"
+                  },
+                  {
+                    "fieldName": "Pipeline_Keys__grain",
+                    "headerAlignment": "left"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 7
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "global_filters",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "province_filter",
+            "queries": [
+              {
+                "name": "_Dim_Location__StateName",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Location__StateName",
+                      "expression": "`Dim_Location`.`StateName`"
+                    },
+                    {
+                      "name": "Dim_Location__StateName_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Province / State"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Dim_Location__StateName",
+                    "queryName": "_Dim_Location__StateName"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "city_filter",
+            "queries": [
+              {
+                "name": "_Dim_Location__SiteCity",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Location__SiteCity",
+                      "expression": "`Dim_Location`.`SiteCity`"
+                    },
+                    {
+                      "name": "Dim_Location__SiteCity_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "City / District"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Dim_Location__SiteCity",
+                    "queryName": "_Dim_Location__SiteCity"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "center_filter",
+            "queries": [
+              {
+                "name": "_Dim_Health_Center__HealthCenterName",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Health_Center__HealthCenterName",
+                      "expression": "`Dim_Health_Center`.`HealthCenterName`"
+                    },
+                    {
+                      "name": "Dim_Health_Center__HealthCenterName_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Healthcare Center"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Dim_Health_Center__HealthCenterName",
+                    "queryName": "_Dim_Health_Center__HealthCenterName"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "status_filter",
+            "queries": [
+              {
+                "name": "_Dim_Status__StatusDescription",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Status__StatusDescription",
+                      "expression": "`Dim_Status`.`StatusDescription`"
+                    },
+                    {
+                      "name": "Dim_Status__StatusDescription_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Status"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Dim_Status__StatusDescription",
+                    "queryName": "_Dim_Status__StatusDescription"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "date_range_filter",
+            "queries": [
+              {
+                "name": "_Dim_Date__FullDate",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Date__FullDate",
+                      "expression": "`Dim_Date`.`FullDate`"
+                    },
+                    {
+                      "name": "Dim_Date__FullDate_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Date Range"
+              },
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Dim_Date__FullDate",
+                    "queryName": "_Dim_Date__FullDate"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "year_filter",
+            "queries": [
+              {
+                "name": "_Dim_Date__Year",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Date__Year",
+                      "expression": "`Dim_Date`.`Year`"
+                    },
+                    {
+                      "name": "Dim_Date__Year_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Year"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Dim_Date__Year",
+                    "queryName": "_Dim_Date__Year"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "quarter_filter",
+            "queries": [
+              {
+                "name": "_Dim_Date__QuarterNumber",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Date__QuarterNumber",
+                      "expression": "`Dim_Date`.`QuarterNumber`"
+                    },
+                    {
+                      "name": "Dim_Date__QuarterNumber_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Quarter"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Dim_Date__QuarterNumber",
+                    "queryName": "_Dim_Date__QuarterNumber"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "month_filter",
+            "queries": [
+              {
+                "name": "_Dim_Date__Month",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Dim_Date__Month",
+                      "expression": "`Dim_Date`.`Month`"
+                    },
+                    {
+                      "name": "Dim_Date__Month_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Month"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Dim_Date__Month",
+                    "queryName": "_Dim_Date__Month"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 4,
+            "width": 4,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "data_quality",
+      "displayName": "Data Quality & Completeness",
+      "layout": [
+        {
+          "widget": {
+            "name": "dq_missing_records_counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "sum(DQ_Missing_Operating_Hours_Records__missing_records)",
+                      "expression": "SUM(`DQ_Missing_Operating_Hours_Records`.`missing_records`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Bản ghi thiếu giờ vận hành (4,0% của 126.399)"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(DQ_Missing_Operating_Hours_Records__missing_records)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "dq_centers_all_missing_counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "sum(DQ_Centers_Missing_Hours__centers_all_missing)",
+                      "expression": "SUM(`DQ_Centers_Missing_Hours`.`centers_all_missing`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Center thiếu 100% giờ vận hành"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(DQ_Centers_Missing_Hours__centers_all_missing)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "dq_centers_any_missing_counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "sum(DQ_Centers_Missing_Hours__centers_with_missing)",
+                      "expression": "SUM(`DQ_Centers_Missing_Hours`.`centers_with_missing`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Center có ít nhất 1 bản ghi thiếu giờ"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(DQ_Centers_Missing_Hours__centers_with_missing)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "dq_records_2024_counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "sum(DQ_Records_2024_vs_2023__records_2024)",
+                      "expression": "SUM(`DQ_Records_2024_vs_2023`.`records_2024`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showDescription": true,
+                "showTitle": true,
+                "title": "Bản ghi 2024 (partial extract)",
+                "description": {
+                  "fields": [],
+                  "value": "2024 = partial extract — 2023: 11.676 bản ghi"
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(DQ_Records_2024_vs_2023__records_2024)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "dq_missing_by_year_line",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "DQ_Missing_Pct_by_Year__year",
+                      "expression": "`DQ_Missing_Pct_by_Year`.`year`"
+                    },
+                    {
+                      "name": "sum(DQ_Missing_Pct_by_Year__missing_pct)",
+                      "expression": "SUM(`DQ_Missing_Pct_by_Year`.`missing_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "% bản ghi thiếu giờ theo năm"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "DQ_Missing_Pct_by_Year__year",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(DQ_Missing_Pct_by_Year__missing_pct)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "dq_hours_bands_bar",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "DQ_Operating_Hours_Bands__hours_band",
+                      "expression": "`DQ_Operating_Hours_Bands`.`hours_band`"
+                    },
+                    {
+                      "name": "sum(DQ_Operating_Hours_Bands__schedule_records)",
+                      "expression": "SUM(`DQ_Operating_Hours_Bands`.`schedule_records`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Phân bố băng giờ vận hành hằng tuần"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "DQ_Operating_Hours_Bands__hours_band",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "Missing/Unknown",
+                        "0–39 hours",
+                        "40–79 hours",
+                        "80–119 hours",
+                        "120–167 hours",
+                        "168 hours (24/7)"
+                      ]
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(DQ_Operating_Hours_Bands__schedule_records)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "dq_partial_note",
+            "spec": {
+              "verticalAlign": "top",
+              "version": 1,
+              "widgetType": "text",
+              "encodings": {
+                "text": {
+                  "fields": [],
+                  "lines": [
+                    "**Lưu ý:** 2024 là extract chưa đầy đủ (6.377 bản ghi so với 11.676 của 2023) — không diễn giải mức giảm đột ngột năm 2024 là biến động thật."
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "fact_cross_joined_counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fact_cross_summary",
+                  "fields": [
+                    {
+                      "name": "joined_rows",
+                      "expression": "SUM(`joined_rows`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Đối chiếu 2 fact: dòng khớp (join SourceRowID)"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "joined_rows"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "fact_cross_matched_counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fact_cross_summary",
+                  "fields": [
+                    {
+                      "name": "matched_counts",
+                      "expression": "SUM(`matched_counts`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Dòng có SiteCount = ScheduleCount"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "matched_counts"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 10,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "fact_cross_mismatch_counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fact_cross_summary",
+                  "fields": [
+                    {
+                      "name": "mismatched_counts",
+                      "expression": "SUM(`mismatched_counts`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Dòng lệch count giữa 2 fact"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "mismatched_counts"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 10,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "fact_cross_by_year_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fact_cross_by_year",
+                  "fields": [
+                    {
+                      "name": "year",
+                      "expression": "`year`"
+                    },
+                    {
+                      "name": "joined_rows",
+                      "expression": "SUM(`joined_rows`)"
+                    },
+                    {
+                      "name": "site_count",
+                      "expression": "SUM(`site_count`)"
+                    },
+                    {
+                      "name": "schedule_count",
+                      "expression": "SUM(`schedule_count`)"
+                    },
+                    {
+                      "name": "delta",
+                      "expression": "SUM(`delta`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Đối chiếu 2 fact theo năm: SiteCount (fact site) vs ScheduleCount (fact schedule)"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "year",
+                    "displayName": "Năm"
+                  },
+                  {
+                    "fieldName": "joined_rows",
+                    "displayName": "Số dòng khớp"
+                  },
+                  {
+                    "fieldName": "site_count",
+                    "displayName": "Tổng SiteCount"
+                  },
+                  {
+                    "fieldName": "schedule_count",
+                    "displayName": "Tổng ScheduleCount"
+                  },
+                  {
+                    "fieldName": "delta",
+                    "displayName": "Chênh lệch"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              },
+              "rowsPerPage": 25
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "performance",
+      "displayName": "Performance",
+      "layout": [
+        {
+          "widget": {
+            "name": "top20_avg_hours_bar",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Top_20_Centers_Avg_Operating_Hours__center_name",
+                      "expression": "`Top_20_Centers_Avg_Operating_Hours`.`center_name`"
+                    },
+                    {
+                      "name": "sum(Top_20_Centers_Avg_Operating_Hours__avg_hours)",
+                      "expression": "SUM(`Top_20_Centers_Avg_Operating_Hours`.`avg_hours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Top 20 Center theo giờ vận hành trung bình/tuần"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Top_20_Centers_Avg_Operating_Hours__center_name",
+                  "scale": {
+                    "categorySize": {
+                      "number": 20,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(Top_20_Centers_Avg_Operating_Hours__avg_hours)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "hours_consistency_scatter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Center_Hours_Consistency_Avg_vs_StdDev__center_name",
+                      "expression": "`Center_Hours_Consistency_Avg_vs_StdDev`.`center_name`"
+                    },
+                    {
+                      "name": "Center_Hours_Consistency_Avg_vs_StdDev__avg_hours",
+                      "expression": "`Center_Hours_Consistency_Avg_vs_StdDev`.`avg_hours`"
+                    },
+                    {
+                      "name": "Center_Hours_Consistency_Avg_vs_StdDev__std_hours",
+                      "expression": "`Center_Hours_Consistency_Avg_vs_StdDev`.`std_hours`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showDescription": true,
+                "showTitle": true,
+                "title": "Độ ổn định giờ vận hành (Avg vs StdDev)",
+                "description": {
+                  "fields": [],
+                  "value": "Mỗi điểm = 1 center; tương quan ≈ -0,055"
+                }
+              },
+              "version": 3,
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "Center_Hours_Consistency_Avg_vs_StdDev__avg_hours",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "Center_Hours_Consistency_Avg_vs_StdDev__std_hours",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "extra": [
+                  {
+                    "fieldName": "Center_Hours_Consistency_Avg_vs_StdDev__center_name",
+                    "displayName": "Center"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "site_identifiers",
+      "displayName": "Site Identifiers (Medicare/NPI)",
+      "layout": [
+        {
+          "widget": {
+            "name": "npi_coverage_counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "sum(Site_Identifier_Coverage_NPIMedicare__npi_pct)",
+                      "expression": "SUM(`Site_Identifier_Coverage_NPIMedicare`.`npi_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showDescription": true,
+                "showTitle": true,
+                "title": "% Location có NPI",
+                "description": {
+                  "fields": [],
+                  "value": "5.772 / 17.831 location"
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Site_Identifier_Coverage_NPIMedicare__npi_pct)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "medicare_coverage_counter",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "sum(Site_Identifier_Coverage_NPIMedicare__medicare_pct)",
+                      "expression": "SUM(`Site_Identifier_Coverage_NPIMedicare`.`medicare_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showDescription": true,
+                "showTitle": true,
+                "title": "% Location có Medicare Billing Number",
+                "description": {
+                  "fields": [],
+                  "value": "8.193 / 17.831 location"
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(Site_Identifier_Coverage_NPIMedicare__medicare_pct)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "site_identifiers_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "Site_Identifiers_MedicareNPI__LocationID",
+                      "expression": "`Site_Identifiers_MedicareNPI`.`LocationID`"
+                    },
+                    {
+                      "name": "Site_Identifiers_MedicareNPI__site_name",
+                      "expression": "`Site_Identifiers_MedicareNPI`.`site_name`"
+                    },
+                    {
+                      "name": "Site_Identifiers_MedicareNPI__medicare_billing_number",
+                      "expression": "`Site_Identifiers_MedicareNPI`.`medicare_billing_number`"
+                    },
+                    {
+                      "name": "Site_Identifiers_MedicareNPI__npi_number",
+                      "expression": "`Site_Identifiers_MedicareNPI`.`npi_number`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Danh sách Site Identifier (Medicare/NPI)"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Site_Identifiers_MedicareNPI__LocationID",
+                    "headerAlignment": "left"
+                  },
+                  {
+                    "fieldName": "Site_Identifiers_MedicareNPI__site_name",
+                    "headerAlignment": "left"
+                  },
+                  {
+                    "fieldName": "Site_Identifiers_MedicareNPI__medicare_billing_number",
+                    "headerAlignment": "left"
+                  },
+                  {
+                    "fieldName": "Site_Identifiers_MedicareNPI__npi_number",
+                    "headerAlignment": "left"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 12,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}

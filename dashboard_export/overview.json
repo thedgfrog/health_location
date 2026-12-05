@@ -1,0 +1,2057 @@
+{
+  "kpis": {
+    "unique_physical_sites": 18054,
+    "total_records_in_warehouse": 126399,
+    "total_health_centers": 3119,
+    "total_states_covered": 59,
+    "avg_operating_hours_per_week": 39.0
+  },
+  "charts": {
+    "top_states": [
+      {
+        "label": "California",
+        "count": 2814
+      },
+      {
+        "label": "New York",
+        "count": 884
+      },
+      {
+        "label": "Florida",
+        "count": 841
+      },
+      {
+        "label": "Texas",
+        "count": 799
+      },
+      {
+        "label": "North Carolina",
+        "count": 682
+      },
+      {
+        "label": "Kentucky",
+        "count": 659
+      },
+      {
+        "label": "Ohio",
+        "count": 557
+      },
+      {
+        "label": "Illinois",
+        "count": 540
+      },
+      {
+        "label": "West Virginia",
+        "count": 497
+      },
+      {
+        "label": "Louisiana",
+        "count": 471
+      },
+      {
+        "label": "Pennsylvania",
+        "count": 469
+      },
+      {
+        "label": "Washington",
+        "count": 462
+      },
+      {
+        "label": "Connecticut",
+        "count": 461
+      },
+      {
+        "label": "Michigan",
+        "count": 459
+      },
+      {
+        "label": "Missouri",
+        "count": 447
+      }
+    ],
+    "by_health_center_type": [
+      {
+        "label": "Federally Qualified Health Center (FQHC)",
+        "count": 17285
+      },
+      {
+        "label": "Federally Qualified Health Center (FQHC) Look-Alike",
+        "count": 769
+      }
+    ],
+    "by_location_setting": [
+      {
+        "label": "All Other Clinic Types",
+        "count": 13002
+      },
+      {
+        "label": "School",
+        "count": 4413
+      },
+      {
+        "label": "Unknown",
+        "count": 505
+      },
+      {
+        "label": "Hospital",
+        "count": 84
+      },
+      {
+        "label": "Nursing Home",
+        "count": 28
+      },
+      {
+        "label": "Domestic Violence",
+        "count": 14
+      },
+      {
+        "label": "Correctional Facility",
+        "count": 8
+      }
+    ],
+    "by_location_type": [
+      {
+        "label": "Permanent",
+        "count": 14624
+      },
+      {
+        "label": "Seasonal",
+        "count": 2223
+      },
+      {
+        "label": "Mobile Van",
+        "count": 1207
+      }
+    ],
+    "by_operational_schedule": [
+      {
+        "label": "Unknown",
+        "count": 12036
+      },
+      {
+        "label": "Full-Time",
+        "count": 5169
+      },
+      {
+        "label": "Part-Time",
+        "count": 849
+      }
+    ],
+    "by_grantee_org_type": [
+      {
+        "label": "Corporate Entity, Federal Tax Exempt",
+        "count": 16031
+      },
+      {
+        "label": "U.S. Government Entity",
+        "count": 963
+      },
+      {
+        "label": "Other",
+        "count": 181
+      },
+      {
+        "label": "Corporate Entity, Not Federal Tax Exempt",
+        "count": 71
+      },
+      {
+        "label": "Foreign Government",
+        "count": 24
+      },
+      {
+        "label": "International Organization",
+        "count": 9
+      },
+      {
+        "label": "Partnership",
+        "count": 6
+      }
+    ],
+    "by_hhs_region": [
+      {
+        "label": "Region 4",
+        "count": 3736
+      },
+      {
+        "label": "Region 9",
+        "count": 3342
+      },
+      {
+        "label": "Region 5",
+        "count": 2353
+      },
+      {
+        "label": "Region 6",
+        "count": 2009
+      },
+      {
+        "label": "Region 3",
+        "count": 1468
+      },
+      {
+        "label": "Region 10",
+        "count": 1239
+      },
+      {
+        "label": "Region 1",
+        "count": 1227
+      },
+      {
+        "label": "Region 2",
+        "count": 1214
+      },
+      {
+        "label": "Region 7",
+        "count": 834
+      },
+      {
+        "label": "Region 8",
+        "count": 618
+      },
+      {
+        "label": "Unknown",
+        "count": 14
+      }
+    ],
+    "yearly_trend": [
+      {
+        "year": 1966,
+        "count": 5
+      },
+      {
+        "year": 1967,
+        "count": 7
+      },
+      {
+        "year": 1968,
+        "count": 12
+      },
+      {
+        "year": 1969,
+        "count": 7
+      },
+      {
+        "year": 1970,
+        "count": 33
+      },
+      {
+        "year": 1971,
+        "count": 19
+      },
+      {
+        "year": 1972,
+        "count": 41
+      },
+      {
+        "year": 1973,
+        "count": 35
+      },
+      {
+        "year": 1974,
+        "count": 24
+      },
+      {
+        "year": 1975,
+        "count": 31
+      },
+      {
+        "year": 1976,
+        "count": 46
+      },
+      {
+        "year": 1977,
+        "count": 41
+      },
+      {
+        "year": 1978,
+        "count": 63
+      },
+      {
+        "year": 1979,
+        "count": 63
+      },
+      {
+        "year": 1980,
+        "count": 52
+      },
+      {
+        "year": 1981,
+        "count": 33
+      },
+      {
+        "year": 1982,
+        "count": 35
+      },
+      {
+        "year": 1983,
+        "count": 28
+      },
+      {
+        "year": 1984,
+        "count": 32
+      },
+      {
+        "year": 1985,
+        "count": 52
+      },
+      {
+        "year": 1986,
+        "count": 46
+      },
+      {
+        "year": 1987,
+        "count": 70
+      },
+      {
+        "year": 1988,
+        "count": 61
+      },
+      {
+        "year": 1989,
+        "count": 23
+      },
+      {
+        "year": 1990,
+        "count": 78
+      },
+      {
+        "year": 1991,
+        "count": 47
+      },
+      {
+        "year": 1992,
+        "count": 62
+      },
+      {
+        "year": 1993,
+        "count": 78
+      },
+      {
+        "year": 1994,
+        "count": 114
+      },
+      {
+        "year": 1995,
+        "count": 119
+      },
+      {
+        "year": 1996,
+        "count": 84
+      },
+      {
+        "year": 1997,
+        "count": 91
+      },
+      {
+        "year": 1998,
+        "count": 102
+      },
+      {
+        "year": 1999,
+        "count": 91
+      },
+      {
+        "year": 2000,
+        "count": 140
+      },
+      {
+        "year": 2001,
+        "count": 149
+      },
+      {
+        "year": 2002,
+        "count": 189
+      },
+      {
+        "year": 2003,
+        "count": 180
+      },
+      {
+        "year": 2004,
+        "count": 186
+      },
+      {
+        "year": 2005,
+        "count": 203
+      },
+      {
+        "year": 2006,
+        "count": 210
+      },
+      {
+        "year": 2007,
+        "count": 276
+      },
+      {
+        "year": 2008,
+        "count": 245
+      },
+      {
+        "year": 2009,
+        "count": 493
+      },
+      {
+        "year": 2010,
+        "count": 339
+      },
+      {
+        "year": 2011,
+        "count": 326
+      },
+      {
+        "year": 2012,
+        "count": 510
+      },
+      {
+        "year": 2013,
+        "count": 647
+      },
+      {
+        "year": 2014,
+        "count": 558
+      },
+      {
+        "year": 2015,
+        "count": 1017
+      },
+      {
+        "year": 2016,
+        "count": 838
+      },
+      {
+        "year": 2017,
+        "count": 907
+      },
+      {
+        "year": 2018,
+        "count": 1062
+      },
+      {
+        "year": 2019,
+        "count": 1396
+      },
+      {
+        "year": 2020,
+        "count": 1058
+      },
+      {
+        "year": 2021,
+        "count": 1400
+      },
+      {
+        "year": 2022,
+        "count": 1422
+      },
+      {
+        "year": 2023,
+        "count": 1668
+      },
+      {
+        "year": 2024,
+        "count": 909
+      }
+    ]
+  },
+  "sample_locations": [
+    {
+      "LocationID": "18053",
+      "SiteName": "Accounts Receivable",
+      "HealthCenterName": "FAMILY HEALTH CENTERS OF SAN DIEGO INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "100 Broadway",
+      "SiteCity": "Chula Vista",
+      "StateAbbreviation": "CA",
+      "PostalCode": "91910-2208",
+      "TelephoneNumber": "619-515-2300",
+      "WebAddress": null,
+      "Latitude": 32.64459206,
+      "Longitude": -117.094801,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "18231",
+      "SiteName": "Family Health Center - Administration",
+      "HealthCenterName": "FAMILY HEALTH CENTER OF MARSHFIELD, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1000 N Oak Ave",
+      "SiteCity": "Marshfield",
+      "StateAbbreviation": "WI",
+      "PostalCode": "54449-5703",
+      "TelephoneNumber": "715-387-9137",
+      "WebAddress": null,
+      "Latitude": 44.67719687,
+      "Longitude": -90.1764572,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "18281",
+      "SiteName": "1st Choice Healthcare, Inc. Corporate Office",
+      "HealthCenterName": "1ST CHOICE HEALTHCARE, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1001 N Missouri Ave",
+      "SiteCity": "Corning",
+      "StateAbbreviation": "AR",
+      "PostalCode": "72422-7011",
+      "TelephoneNumber": "870-857-3334",
+      "WebAddress": "ww.1stchoice-ar.org",
+      "Latitude": 36.42238246,
+      "Longitude": -90.58616547,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "18499",
+      "SiteName": "Wellness Pointe - Materials Management",
+      "HealthCenterName": "LONGVIEW WELLNESS CENTER, INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1011 E Whaley St",
+      "SiteCity": "Longview",
+      "StateAbbreviation": "TX",
+      "PostalCode": "75601-6757",
+      "TelephoneNumber": "903-758-2610",
+      "WebAddress": null,
+      "Latitude": 32.49665068,
+      "Longitude": -94.72694667,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "19051",
+      "SiteName": "CHC ADMINISTRATIVE BETTERAVIA",
+      "HealthCenterName": "COMMUNITY HEALTH CENTERS OF THE CENTRAL COAST INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1075 E Betteravia Rd STE 200",
+      "SiteCity": "Santa Maria",
+      "StateAbbreviation": "CA",
+      "PostalCode": "93454-7023",
+      "TelephoneNumber": "805-346-3900",
+      "WebAddress": null,
+      "Latitude": 34.92371393,
+      "Longitude": -120.4192389,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "19275",
+      "SiteName": "St. Jude Neighborhood Health Centers Leadership Offices @ SJO",
+      "HealthCenterName": "ST. JUDE NEIGHBORHOOD HEALTH CENTERS",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1100 W Stewart Dr",
+      "SiteCity": "Orange",
+      "StateAbbreviation": "CA",
+      "PostalCode": "92868-3849",
+      "TelephoneNumber": "714-744-8808 x18808",
+      "WebAddress": null,
+      "Latitude": 33.78230533,
+      "Longitude": -117.864874,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "19820",
+      "SiteName": "MCHC Dora Street Admin - Suite B2",
+      "HealthCenterName": "MENDOCINO COMMUNITY HEALTH CLINIC INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1165 S Dora St STE B2",
+      "SiteCity": "Ukiah",
+      "StateAbbreviation": "CA",
+      "PostalCode": "95482-6353",
+      "TelephoneNumber": "707-468-1010",
+      "WebAddress": null,
+      "Latitude": 39.13593372,
+      "Longitude": -123.209536,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "20223",
+      "SiteName": "Indian Health Center of Santa Clara Valley - Business Office",
+      "HealthCenterName": "INDIAN HEALTH CENTER OF SANTA CLARA VALLEY",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1211 Meridian Ave",
+      "SiteCity": "San Jose",
+      "StateAbbreviation": "CA",
+      "PostalCode": "95125-5210",
+      "TelephoneNumber": "408-445-3400",
+      "WebAddress": null,
+      "Latitude": 37.302576,
+      "Longitude": -121.9136384,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "20471",
+      "SiteName": "Bluestem Health Central Business Office",
+      "HealthCenterName": "BLUESTEM HEALTH",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1248 O St, Ste 400",
+      "SiteCity": "Lincoln",
+      "StateAbbreviation": "NE",
+      "PostalCode": "68508-1448",
+      "TelephoneNumber": "402-470-5424",
+      "WebAddress": null,
+      "Latitude": 40.81362776,
+      "Longitude": -96.70292637,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "21077",
+      "SiteName": "MyCHN Pearland Administration",
+      "HealthCenterName": "STEPHEN F. AUSTIN COMMUNITY HEALTH CENTER, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1346 Broadway St",
+      "SiteCity": "Pearland",
+      "StateAbbreviation": "TX",
+      "PostalCode": "77581-6482",
+      "TelephoneNumber": "281-824-1480",
+      "WebAddress": null,
+      "Latitude": 29.5450848,
+      "Longitude": -95.22715778,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "22428",
+      "SiteName": "Garden City Administration Office",
+      "HealthCenterName": "UNITED METHODIST WESTERN KANSAS MEXICAN-AMERICAN MINISTRIES, INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1607 Buffalo Jones Ave",
+      "SiteCity": "Garden City",
+      "StateAbbreviation": "KS",
+      "PostalCode": "67846-4839",
+      "TelephoneNumber": "620-271-7400",
+      "WebAddress": null,
+      "Latitude": 37.97693687,
+      "Longitude": -100.8886121,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "22809",
+      "SiteName": "Christian Community Health Center - 87th Street",
+      "HealthCenterName": "CHRISTIAN COMMUNITY HEALTH CENTER",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1701 W 87th St",
+      "SiteCity": "Chicago",
+      "StateAbbreviation": "IL",
+      "PostalCode": "60620-4808",
+      "TelephoneNumber": "773-233-4100",
+      "WebAddress": "www.cchc-online.org",
+      "Latitude": 41.73572696,
+      "Longitude": -87.66591317,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "23523",
+      "SiteName": "CHC of South Central Texas Administration",
+      "HealthCenterName": "COMMUNITY HEALTH CENTERS OF SOUTH CENTRAL TEXAS, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1918 Church St",
+      "SiteCity": "Gonzales",
+      "StateAbbreviation": "TX",
+      "PostalCode": "78629-2118",
+      "TelephoneNumber": "830-672-6655",
+      "WebAddress": "chcsct.com",
+      "Latitude": 29.5204734,
+      "Longitude": -97.45183416,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "23580",
+      "SiteName": "COVID 19 Central Supply",
+      "HealthCenterName": "CENTRAL FLORIDA HEALTH CARE, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1932 5th St NW",
+      "SiteCity": "Winter Haven",
+      "StateAbbreviation": "FL",
+      "PostalCode": "33881-2106",
+      "TelephoneNumber": "863-449-0079",
+      "WebAddress": null,
+      "Latitude": 28.04352619,
+      "Longitude": -81.73131642,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "24068",
+      "SiteName": "SHRT Admin Offices",
+      "HealthCenterName": "SPECIAL HEALTH RESOURCES FOR TEXAS INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "2020 Bill Owens Pkwy Ste 220&AMP250",
+      "SiteCity": "Longview",
+      "StateAbbreviation": "TX",
+      "PostalCode": "75604-6210",
+      "TelephoneNumber": "903-234-0776",
+      "WebAddress": null,
+      "Latitude": 32.52552273,
+      "Longitude": -94.76439316,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "24146",
+      "SiteName": "AltaMed Corporate Headquarters, North",
+      "HealthCenterName": "ALTAMED HEALTH SERVICES CORPORATION",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "2035 Camfield Ave",
+      "SiteCity": "Commerce",
+      "StateAbbreviation": "CA",
+      "PostalCode": "90040-1501",
+      "TelephoneNumber": "323-869-5450",
+      "WebAddress": null,
+      "Latitude": 34.00869203,
+      "Longitude": -118.1558951,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "24648",
+      "SiteName": "MidMichigan Community Health Services Pharmacy",
+      "HealthCenterName": "MIDMICHIGAN HEALTH SERVICES",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "214 Lake St",
+      "SiteCity": "Roscommon",
+      "StateAbbreviation": "MI",
+      "PostalCode": "48653-9203",
+      "TelephoneNumber": "989-422-5122",
+      "WebAddress": "www.healthynorth.org",
+      "Latitude": 44.4909469,
+      "Longitude": -84.59685132,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "25408",
+      "SiteName": "OCHC - Billing Office",
+      "HealthCenterName": "OZARKS RESOURCE GROUP",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "23649 Dallas St",
+      "SiteCity": "Hermitage",
+      "StateAbbreviation": "MO",
+      "PostalCode": "65668-8200",
+      "TelephoneNumber": "417-745-0103 x41774",
+      "WebAddress": null,
+      "Latitude": 37.94142744,
+      "Longitude": -93.31584104,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "26197",
+      "SiteName": "Corporate Office",
+      "HealthCenterName": "CENTRAL NEIGHBORHOOD HEALTH FOUNDATION",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "2700 S Grand Ave",
+      "SiteCity": "Los Angeles",
+      "StateAbbreviation": "CA",
+      "PostalCode": "90007-3301",
+      "TelephoneNumber": "213-536-5815",
+      "WebAddress": null,
+      "Latitude": 34.02527621,
+      "Longitude": -118.2729858,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "26327",
+      "SiteName": "SAC Hospitality Lane Administration Ste 106",
+      "HealthCenterName": "SAC HEALTH SYSTEM",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "275 W Hospitality Ln STE 106",
+      "SiteCity": "San Bernardino",
+      "StateAbbreviation": "CA",
+      "PostalCode": "92408-3238",
+      "TelephoneNumber": "909-382-7100",
+      "WebAddress": null,
+      "Latitude": 34.06591247,
+      "Longitude": -117.289213,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "26329",
+      "SiteName": "SAC Hospitality Lane Administration Ste 202",
+      "HealthCenterName": "SAC HEALTH SYSTEM",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "275 W Hospitality Ln STE 202",
+      "SiteCity": "San Bernardino",
+      "StateAbbreviation": "CA",
+      "PostalCode": "92408-3238",
+      "TelephoneNumber": "909-382-7100",
+      "WebAddress": null,
+      "Latitude": 34.06591247,
+      "Longitude": -117.289213,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "26347",
+      "SiteName": "RURAL HEALTH CORPORATION OF NORTHEASTERN PENNSYLVANIA",
+      "HealthCenterName": "RURAL HEALTH CORPORATION OF NORTHEASTERN PENNSYLVANIA",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "276 E End Ctr",
+      "SiteCity": "Wilkes Barre",
+      "StateAbbreviation": "PA",
+      "PostalCode": "18702-6970",
+      "TelephoneNumber": "570-825-8741 x231",
+      "WebAddress": null,
+      "Latitude": 41.24946725,
+      "Longitude": -75.85093598,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "26601",
+      "SiteName": "County of Ventura",
+      "HealthCenterName": "COUNTY OF VENTURA",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "2901 N Ventura Rd",
+      "SiteCity": "Oxnard",
+      "StateAbbreviation": "CA",
+      "PostalCode": "93036-1150",
+      "TelephoneNumber": "805-677-5223",
+      "WebAddress": null,
+      "Latitude": 34.24470178,
+      "Longitude": -119.1815345,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "26835",
+      "SiteName": "300 Ocean Avenue",
+      "HealthCenterName": "NEIGHBORHEALTH CORPORATION",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "300 Ocean Avenue",
+      "SiteCity": "Revere",
+      "StateAbbreviation": "MA",
+      "PostalCode": "02151-3675",
+      "TelephoneNumber": "617-569-5800",
+      "WebAddress": null,
+      "Latitude": 42.4081832,
+      "Longitude": -70.99223248,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "27204",
+      "SiteName": "MedNorth Health Center Administrative Services",
+      "HealthCenterName": "NEW HANOVER COMMUNITY HEALTH CENTER, INCORPORATED",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "307 Harnett St APT A",
+      "SiteCity": "Wilmington",
+      "StateAbbreviation": "NC",
+      "PostalCode": "28401-3058",
+      "TelephoneNumber": "910-343-0270",
+      "WebAddress": "mednorth.org",
+      "Latitude": 34.24685157,
+      "Longitude": -77.94682981,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "27458",
+      "SiteName": "LACHC 9th Street Admin Office",
+      "HealthCenterName": "LOS ANGELES CHRISTIAN HEALTH CENTERS",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "315 W 9th St STE 950",
+      "SiteCity": "Los Angeles",
+      "StateAbbreviation": "CA",
+      "PostalCode": "90015-4213",
+      "TelephoneNumber": "213-893-1960",
+      "WebAddress": null,
+      "Latitude": 34.0432507,
+      "Longitude": -118.2574722,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "28025",
+      "SiteName": "HealthNet Administration",
+      "HealthCenterName": "Health Net, Inc.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "3403 E Raymond St",
+      "SiteCity": "Indianapolis",
+      "StateAbbreviation": "IN",
+      "PostalCode": "46203-4744",
+      "TelephoneNumber": "317-957-2000",
+      "WebAddress": null,
+      "Latitude": 39.73780482,
+      "Longitude": -86.10783572,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "28390",
+      "SiteName": "New Horizons Healthcare, Administration Annex",
+      "HealthCenterName": "KUUMBA COMMUNITY HEALTH & WELLNESS CENTER",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "3620 Melrose Ave NW",
+      "SiteCity": "Roanoke",
+      "StateAbbreviation": "VA",
+      "PostalCode": "24017-2714",
+      "TelephoneNumber": "540-362-0360",
+      "WebAddress": null,
+      "Latitude": 37.29381344,
+      "Longitude": -79.99700443,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "29035",
+      "SiteName": "AltaMed Patient Service Center",
+      "HealthCenterName": "ALTAMED HEALTH SERVICES CORPORATION",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "401 N East St",
+      "SiteCity": "Anaheim",
+      "StateAbbreviation": "CA",
+      "PostalCode": "92805-3338",
+      "TelephoneNumber": "888-499-9303",
+      "WebAddress": "www.altamed.org",
+      "Latitude": 33.84169221,
+      "Longitude": -117.9038596,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "30854",
+      "SiteName": "CareConnect Health, Inc.",
+      "HealthCenterName": "CARECONNECT HEALTH, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "510 Alston St STE B",
+      "SiteCity": "Richland",
+      "StateAbbreviation": "GA",
+      "PostalCode": "31825-6012",
+      "TelephoneNumber": "229-887-3324",
+      "WebAddress": "https://www.ccthealth.org",
+      "Latitude": 32.08526419,
+      "Longitude": -84.66125066,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "31805",
+      "SiteName": "Dennis' Pharmacy",
+      "HealthCenterName": "LINCOLN COUNTY PRIMARY CARE CENTER INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "6 1st St",
+      "SiteCity": "Hamlin",
+      "StateAbbreviation": "WV",
+      "PostalCode": "25523-1179",
+      "TelephoneNumber": "304-824-2667",
+      "WebAddress": "swvhs.org",
+      "Latitude": 38.27861246,
+      "Longitude": -82.12075431,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "31815",
+      "SiteName": "6 Norfolk Street",
+      "HealthCenterName": "CODMAN SQUARE HEALTH CENTER, INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "6 Norfolk St",
+      "SiteCity": "Dorchester",
+      "StateAbbreviation": "MA",
+      "PostalCode": "02124-3520",
+      "TelephoneNumber": "617-825-9660",
+      "WebAddress": "www.codman.org",
+      "Latitude": 42.2899873,
+      "Longitude": -71.07191118,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "32182",
+      "SiteName": "Via Care 611 Administrative Site",
+      "HealthCenterName": "VIA CARE COMMUNITY HEALTH CENTER",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "611 S Atlantic Blvd",
+      "SiteCity": "Los Angeles",
+      "StateAbbreviation": "CA",
+      "PostalCode": "90022-3211",
+      "TelephoneNumber": "323-268-9191",
+      "WebAddress": null,
+      "Latitude": 34.02472845,
+      "Longitude": -118.1560535,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "32487",
+      "SiteName": "Genesis Community Health- Administration",
+      "HealthCenterName": "GENESIS COMMUNITY HEALTH, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "639 E Ocean Ave STE 409",
+      "SiteCity": "Boynton Beach",
+      "StateAbbreviation": "FL",
+      "PostalCode": "33435-5017",
+      "TelephoneNumber": "561-806-6835",
+      "WebAddress": null,
+      "Latitude": 26.52711749,
+      "Longitude": -80.05679498,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "32855",
+      "SiteName": "69 Camp St.",
+      "HealthCenterName": "DUFFY HEALTH CENTER, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "69 Camp Street, #1",
+      "SiteCity": "Hyannis",
+      "StateAbbreviation": "MA",
+      "PostalCode": "02601-3046",
+      "TelephoneNumber": "508-771-9599",
+      "WebAddress": null,
+      "Latitude": 41.65747389,
+      "Longitude": -70.2765731,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "33056",
+      "SiteName": "Valley View Health Center-Admin Building",
+      "HealthCenterName": "COMMUNITY ACTION COMMITTEE OF PIKE COUNTY",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "7033 US Highway 23",
+      "SiteCity": "Piketon",
+      "StateAbbreviation": "OH",
+      "PostalCode": "45661-9701",
+      "TelephoneNumber": "740-947-7726",
+      "WebAddress": null,
+      "Latitude": 39.05654989,
+      "Longitude": -83.01948997,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "33097",
+      "SiteName": "United Medical Centers",
+      "HealthCenterName": "UNITED MEDICAL CENTERS",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "708 N Bedell Ave",
+      "SiteCity": "Del Rio",
+      "StateAbbreviation": "TX",
+      "PostalCode": "78840-4111",
+      "TelephoneNumber": "830-422-3323",
+      "WebAddress": "www.umchealth.com",
+      "Latitude": 29.37468683,
+      "Longitude": -100.8933693,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "33366",
+      "SiteName": "Clinica Family Health - Pecos Administration 1st Floor",
+      "HealthCenterName": "CLINICA CAMPESINA/FAMILY HEALTH SERVICES",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "7290 Samuel Dr, Ste 110",
+      "SiteCity": "Denver",
+      "StateAbbreviation": "CO",
+      "PostalCode": "80221-2796",
+      "TelephoneNumber": "303-650-4460",
+      "WebAddress": null,
+      "Latitude": 39.8289317,
+      "Longitude": -105.0078295,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "33441",
+      "SiteName": "Lincolnwood",
+      "HealthCenterName": "REFUAH HEALTH CENTER INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "7358 N Lincoln Ave STE 170",
+      "SiteCity": "Lincolnwood",
+      "StateAbbreviation": "IL",
+      "PostalCode": "60712-1710",
+      "TelephoneNumber": "845-354-9300",
+      "WebAddress": null,
+      "Latitude": 42.0139217,
+      "Longitude": -87.74228052,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "33599",
+      "SiteName": "James D Nunnally Center for Community Health Excellence",
+      "HealthCenterName": "NORTH MS PRIMARY HEALTH CARE INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "751 S Line St",
+      "SiteCity": "Ripley",
+      "StateAbbreviation": "MS",
+      "PostalCode": "38663-2811",
+      "TelephoneNumber": "662-224-8951",
+      "WebAddress": "www.nmphc.org",
+      "Latitude": 34.72356265,
+      "Longitude": -88.95661533,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "33993",
+      "SiteName": "Whole Family Health Center - Social Services",
+      "HealthCenterName": "WHOLE FAMILY HEALTH CENTER, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC) Look-Alike",
+      "SiteAddress": "802 N 7th St",
+      "SiteCity": "Fort Pierce",
+      "StateAbbreviation": "FL",
+      "PostalCode": "34950-3141",
+      "TelephoneNumber": "772-925-8200",
+      "WebAddress": null,
+      "Latitude": 27.45597925,
+      "Longitude": -80.32894942,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "34875",
+      "SiteName": "ALTAMED PHARMACY BELLFLOWER",
+      "HealthCenterName": "ALTAMED HEALTH SERVICES CORPORATION",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "9056 Rosecrans Ave",
+      "SiteCity": "Bellflower",
+      "StateAbbreviation": "CA",
+      "PostalCode": "90706-2038",
+      "TelephoneNumber": "323-680-1266",
+      "WebAddress": null,
+      "Latitude": 33.90283702,
+      "Longitude": -118.1405521,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "35205",
+      "SiteName": "TFH Admin",
+      "HealthCenterName": "THE FLOATING HOSPITAL",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "950 3rd Ave Ste 2000",
+      "SiteCity": "New York",
+      "StateAbbreviation": "NY",
+      "PostalCode": "10022-2891",
+      "TelephoneNumber": "718-784-2240",
+      "WebAddress": null,
+      "Latitude": 40.76012401,
+      "Longitude": -73.96790626,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": null
+    },
+    {
+      "LocationID": "20018",
+      "SiteName": "CIFC Health Mobile Health Unit",
+      "HealthCenterName": "CONNECTICUT INSTITUTE FOR COMMUNITIES",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "120 Main St",
+      "SiteCity": "Danbury",
+      "StateAbbreviation": "CT",
+      "PostalCode": "06810-7834",
+      "TelephoneNumber": "203-743-0100",
+      "WebAddress": null,
+      "Latitude": 41.3921276,
+      "Longitude": -73.4498033,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 1.0
+    },
+    {
+      "LocationID": "19384",
+      "SiteName": "Ozarks Community Health Center - Urbana",
+      "HealthCenterName": "OZARKS RESOURCE GROUP",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "111 N Main St",
+      "SiteCity": "Urbana",
+      "StateAbbreviation": "MO",
+      "PostalCode": "65767-9152",
+      "TelephoneNumber": "417-993-1002",
+      "WebAddress": "www.ozarkschc.com",
+      "Latitude": 37.84290923,
+      "Longitude": -93.1658882,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 1.0
+    },
+    {
+      "LocationID": "31521",
+      "SiteName": "FNCH Mobile Medical Clinic Sprinter",
+      "HealthCenterName": "First Nations Community Health Source Inc",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "5608 Zuni Rd SE",
+      "SiteCity": "Albuquerque",
+      "StateAbbreviation": "NM",
+      "PostalCode": "87108-2926",
+      "TelephoneNumber": "505-262-2481",
+      "WebAddress": "www.fnch.org",
+      "Latitude": 35.07279857,
+      "Longitude": -106.5834669,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 1.0
+    },
+    {
+      "LocationID": "31637",
+      "SiteName": "CENTROMED BUSINESS OFFICE",
+      "HealthCenterName": "EL CENTRO DEL BARRIO",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "5750 Medina Base Rd",
+      "SiteCity": "San Antonio",
+      "StateAbbreviation": "TX",
+      "PostalCode": "78242-9700",
+      "TelephoneNumber": "210-922-7000",
+      "WebAddress": "www.centromedsa.com",
+      "Latitude": 29.36518535,
+      "Longitude": -98.61029633,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 1.0
+    },
+    {
+      "LocationID": "33532",
+      "SiteName": "J.C. Lewis Primary Health Care Center",
+      "HealthCenterName": "J C LEWIS PRIMARY HEALTHCARE",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "75 Dundee St STE 201",
+      "SiteCity": "Savannah",
+      "StateAbbreviation": "GA",
+      "PostalCode": "31401-3011",
+      "TelephoneNumber": "912-495-8887",
+      "WebAddress": "www.jclewishealth.org",
+      "Latitude": 32.06776721,
+      "Longitude": -81.08002595,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 1.5
+    },
+    {
+      "LocationID": "19653",
+      "SiteName": "GRACE HOUSE",
+      "HealthCenterName": "REGIONAL HEALTH REACH INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1140 Norton St",
+      "SiteCity": "Rochester",
+      "StateAbbreviation": "NY",
+      "PostalCode": "14621-3868",
+      "TelephoneNumber": "585-368-3720",
+      "WebAddress": "n/a",
+      "Latitude": 43.18740055,
+      "Longitude": -77.59214036,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 1.75
+    },
+    {
+      "LocationID": "19204",
+      "SiteName": "Greater Portland Health at Saccarappa Elementary School",
+      "HealthCenterName": "PORTLAND COMMUNITY HEALTH CENTER",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "110 Huntress Ave",
+      "SiteCity": "Westbrook",
+      "StateAbbreviation": "ME",
+      "PostalCode": "04092-2698",
+      "TelephoneNumber": "207-874-2141",
+      "WebAddress": null,
+      "Latitude": 43.67238807,
+      "Longitude": -70.37665386,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 2.0
+    },
+    {
+      "LocationID": "28745",
+      "SiteName": "Latonia Elementary",
+      "HealthCenterName": "HEALTH POINT FAMILY CARE, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "3901 Huntington Ave",
+      "SiteCity": "Covington",
+      "StateAbbreviation": "KY",
+      "PostalCode": "41015-1645",
+      "TelephoneNumber": "859-655-6100",
+      "WebAddress": null,
+      "Latitude": 39.04445857,
+      "Longitude": -84.49754405,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 2.0
+    },
+    {
+      "LocationID": "30734",
+      "SiteName": "FHC - Brewster School District",
+      "HealthCenterName": "FAMILY HEALTH CENTERS",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "503 S 7th St",
+      "SiteCity": "Brewster",
+      "StateAbbreviation": "WA",
+      "PostalCode": "98812",
+      "TelephoneNumber": "509-689-3418",
+      "WebAddress": null,
+      "Latitude": 48.09451978,
+      "Longitude": -119.7869062,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 2.0
+    },
+    {
+      "LocationID": "30216",
+      "SiteName": "Greater Portland Health at Westbrook Middle School",
+      "HealthCenterName": "PORTLAND COMMUNITY HEALTH CENTER",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "471 Stroudwater St",
+      "SiteCity": "Westbrook",
+      "StateAbbreviation": "ME",
+      "PostalCode": "04092-4070",
+      "TelephoneNumber": "207-874-2141",
+      "WebAddress": null,
+      "Latitude": 43.66384812,
+      "Longitude": -70.34792581,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 2.0
+    },
+    {
+      "LocationID": "32121",
+      "SiteName": "Lamoille Health Family Dentistry Mobile Unit",
+      "HealthCenterName": "LAMOILLE HEALTH PARTNERS INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "609 Washington Hwy",
+      "SiteCity": "Morrisville",
+      "StateAbbreviation": "VT",
+      "PostalCode": "05661-8652",
+      "TelephoneNumber": "802-888-7585",
+      "WebAddress": null,
+      "Latitude": 44.5540057,
+      "Longitude": -72.58835429,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 2.0
+    },
+    {
+      "LocationID": "34744",
+      "SiteName": "Big Valley Elementary School",
+      "HealthCenterName": "MOUNTAIN VALLEYS HEALTH CENTERS",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "90 1St St",
+      "SiteCity": "Bieber",
+      "StateAbbreviation": "CA",
+      "PostalCode": "96009",
+      "TelephoneNumber": "530-294-5214 x6201",
+      "WebAddress": null,
+      "Latitude": 41.12333161,
+      "Longitude": -121.1413469,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 2.0
+    },
+    {
+      "LocationID": "34755",
+      "SiteName": "CS-HHC at Beth-El Center Homeless Clinic",
+      "HealthCenterName": "Cornell Scott Hill Health Corporation",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "90 New Haven Ave",
+      "SiteCity": "Milford",
+      "StateAbbreviation": "CT",
+      "PostalCode": "06460-4827",
+      "TelephoneNumber": "203-503-3000",
+      "WebAddress": "www.cornellscott.org",
+      "Latitude": 41.22315317,
+      "Longitude": -73.05342243,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 2.0
+    },
+    {
+      "LocationID": "23682",
+      "SiteName": "Brookside Elementary",
+      "HealthCenterName": "HEALTH POINT FAMILY CARE, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "199 Brookside Dr",
+      "SiteCity": "Nicholasville",
+      "StateAbbreviation": "KY",
+      "PostalCode": "40356-1040",
+      "TelephoneNumber": "859-881-4388",
+      "WebAddress": "www.healthpointfc.org",
+      "Latitude": 37.88725389,
+      "Longitude": -84.58906259,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 3.0
+    },
+    {
+      "LocationID": "31878",
+      "SiteName": "Cross Roads House",
+      "HealthCenterName": "GREATER SEACOAST COMMUNITY HEALTH",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "600 Lafayette Rd RM 120",
+      "SiteCity": "Portsmouth",
+      "StateAbbreviation": "NH",
+      "PostalCode": "03801-5435",
+      "TelephoneNumber": "603-766-9220",
+      "WebAddress": null,
+      "Latitude": 43.05579574,
+      "Longitude": -70.77004222,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 3.0
+    },
+    {
+      "LocationID": "17898",
+      "SiteName": "Y2Y Harvard Square",
+      "HealthCenterName": "BOSTON HEALTH CARE FOR THE HOMELESS PROGRAM",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1 Church St",
+      "SiteCity": "Cambridge",
+      "StateAbbreviation": "MA",
+      "PostalCode": "02138-3715",
+      "TelephoneNumber": "857-654-1600",
+      "WebAddress": null,
+      "Latitude": 42.37448717,
+      "Longitude": -71.11895718,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "19631",
+      "SiteName": "BHA Firehouse Clinic",
+      "HealthCenterName": "THE BREVARD HEALTH ALLIANCE, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "114 1st St OFC 137",
+      "SiteCity": "Cocoa",
+      "StateAbbreviation": "FL",
+      "PostalCode": "32922-7767",
+      "TelephoneNumber": "321-241-6800",
+      "WebAddress": "www.brevardhealth.org",
+      "Latitude": 28.35848999,
+      "Longitude": -80.7315096,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "19961",
+      "SiteName": "Sanctuary Night",
+      "HealthCenterName": "LOWER LIGHTS CHRISTIAN HEALTH",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1195 Sullivant Ave RM Llchc",
+      "SiteCity": "Columbus",
+      "StateAbbreviation": "OH",
+      "PostalCode": "43223-1350",
+      "TelephoneNumber": "614-274-1455",
+      "WebAddress": null,
+      "Latitude": 39.95142693,
+      "Longitude": -83.03119848,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "21746",
+      "SiteName": "Kid's Health - IC Schools",
+      "HealthCenterName": "SOUTH CENTRAL PRIMARY CARE CENTER, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "149 Chieftain Cir",
+      "SiteCity": "Ocilla",
+      "StateAbbreviation": "GA",
+      "PostalCode": "31774-2231",
+      "TelephoneNumber": "229-468-9166",
+      "WebAddress": null,
+      "Latitude": 31.57695347,
+      "Longitude": -83.24160606,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "22327",
+      "SiteName": "Community Action Drop-In Center",
+      "HealthCenterName": "GREATER LAWRENCE FAMILY HEALTH CENTER, INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "16 Ashland St",
+      "SiteCity": "Haverhill",
+      "StateAbbreviation": "MA",
+      "PostalCode": "01830-4129",
+      "TelephoneNumber": "978-725-7400",
+      "WebAddress": null,
+      "Latitude": 42.78139226,
+      "Longitude": -71.07611706,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "22092",
+      "SiteName": "Cumberland Elementary School",
+      "HealthCenterName": "LAKES COMMUNITY HEALTH CENTER, INC THE",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1530 2nd Ave",
+      "SiteCity": "Cumberland",
+      "StateAbbreviation": "WI",
+      "PostalCode": "54829-9060",
+      "TelephoneNumber": "888-834-4551",
+      "WebAddress": null,
+      "Latitude": 45.53794675,
+      "Longitude": -92.02174484,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "23000",
+      "SiteName": "Bellevue Elementary",
+      "HealthCenterName": "SOUTHEAST MRHI",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1760 Old Highway 24",
+      "SiteCity": "Hattiesburg",
+      "StateAbbreviation": "MS",
+      "PostalCode": "39402",
+      "TelephoneNumber": "601-264-6724",
+      "WebAddress": null,
+      "Latitude": 31.28057775,
+      "Longitude": -89.47308577,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "23434",
+      "SiteName": "Camden Family Health Cherry River Mobile",
+      "HealthCenterName": "CAMDEN-ON-GAULEY MEDICAL CENTER, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "190 Riverside Dr",
+      "SiteCity": "Richwood",
+      "StateAbbreviation": "WV",
+      "PostalCode": "26261-1251",
+      "TelephoneNumber": "304-846-2588",
+      "WebAddress": null,
+      "Latitude": 38.21822747,
+      "Longitude": -80.55359131,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "24208",
+      "SiteName": "Rawlins County Elementary School",
+      "HealthCenterName": "SHERIDAN COUNTY HOSPITAL",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "205 N 4th St RM 207",
+      "SiteCity": "Atwood",
+      "StateAbbreviation": "KS",
+      "PostalCode": "67730-1708",
+      "TelephoneNumber": "785-675-3018",
+      "WebAddress": null,
+      "Latitude": 39.80895696,
+      "Longitude": -101.0422758,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "25361",
+      "SiteName": "Walsenburg OB Clinic",
+      "HealthCenterName": "PUEBLO COMMUNITY HEALTH CENTER",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "23450 US Highway 160",
+      "SiteCity": "Walsenburg",
+      "StateAbbreviation": "CO",
+      "PostalCode": "81089",
+      "TelephoneNumber": "719-543-8711",
+      "WebAddress": null,
+      "Latitude": 37.59921726,
+      "Longitude": -104.8402773,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "25768",
+      "SiteName": "Midtown Health Center - Little Panthers Preschool",
+      "HealthCenterName": "MIDTOWN HEALTH CENTER, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "2500 W Norfolk Ave",
+      "SiteCity": "Norfolk",
+      "StateAbbreviation": "NE",
+      "PostalCode": "68701-4427",
+      "TelephoneNumber": "402-644-2550",
+      "WebAddress": null,
+      "Latitude": 42.03256749,
+      "Longitude": -97.44709503,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "26767",
+      "SiteName": "Coeur dAlene Tribal School",
+      "HealthCenterName": "Coeur d'Alene Tribal Health Authority",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "30 Moctelme St",
+      "SiteCity": "Desmet",
+      "StateAbbreviation": "ID",
+      "PostalCode": "83824",
+      "TelephoneNumber": "208-686-5808",
+      "WebAddress": "http://www.cdatribalschool.org/",
+      "Latitude": 47.14764101,
+      "Longitude": -116.9155681,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "28374",
+      "SiteName": "The Wellness Center @ Duvalle Education Center",
+      "HealthCenterName": "SHAWNEE CHRISTIAN HEALTHCARE CENTER INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "3610 Bohne Ave",
+      "SiteCity": "Louisville",
+      "StateAbbreviation": "KY",
+      "PostalCode": "40211-2376",
+      "TelephoneNumber": "502-485-3558",
+      "WebAddress": null,
+      "Latitude": 38.22849979,
+      "Longitude": -85.81531618,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "31133",
+      "SiteName": "Oak Grove Longleaf",
+      "HealthCenterName": "SOUTHEAST MRHI",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "5279 W 4th St",
+      "SiteCity": "Hattiesburg",
+      "StateAbbreviation": "MS",
+      "PostalCode": "39402-9700",
+      "TelephoneNumber": "601-264-3858",
+      "WebAddress": null,
+      "Latitude": 31.33638338,
+      "Longitude": -89.39051892,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "31792",
+      "SiteName": "Purvis Lower Elementary School",
+      "HealthCenterName": "SOUTHEAST MRHI",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "5976 US Highway 11",
+      "SiteCity": "Purvis",
+      "StateAbbreviation": "MS",
+      "PostalCode": "39475-5066",
+      "TelephoneNumber": "601-794-3302",
+      "WebAddress": null,
+      "Latitude": 31.13150012,
+      "Longitude": -89.40619173,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "32737",
+      "SiteName": "Franklin School Based Health Clinic",
+      "HealthCenterName": "PENDLETON COMMUNITY CARE, INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "67 S Branch St",
+      "SiteCity": "Franklin",
+      "StateAbbreviation": "WV",
+      "PostalCode": "26807-6614",
+      "TelephoneNumber": "304-358-2206",
+      "WebAddress": null,
+      "Latitude": 38.64590708,
+      "Longitude": -79.32905208,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "33283",
+      "SiteName": "LCHC @ Change Acad",
+      "HealthCenterName": "LAKESHORE COMMUNITY HEALTH CARE, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "721 N 6th St Rm 108",
+      "SiteCity": "Sheboygan",
+      "StateAbbreviation": "WI",
+      "PostalCode": "53081-4112",
+      "TelephoneNumber": "920-459-3329",
+      "WebAddress": null,
+      "Latitude": 43.75233001,
+      "Longitude": -87.7096025,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "35233",
+      "SiteName": "Mobile Unit 1",
+      "HealthCenterName": "HIV/AIDS ALLIANCE FOR REGION TWO (HAART), INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "9516 Airline Hwy",
+      "SiteCity": "Baton Rouge",
+      "StateAbbreviation": "LA",
+      "PostalCode": "70815-5501",
+      "TelephoneNumber": "225-927-1269",
+      "WebAddress": null,
+      "Latitude": 30.4363992,
+      "Longitude": -91.0851949,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "34361",
+      "SiteName": "Family Medical Center - Neidermeier Elementary School",
+      "HealthCenterName": "FAMILY MEDICAL CENTER OF MICHIGAN, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "8400 Newport South  RM Speech",
+      "SiteCity": "Carleton",
+      "StateAbbreviation": "MI",
+      "PostalCode": "48117",
+      "TelephoneNumber": "734-654-2169",
+      "WebAddress": null,
+      "Latitude": 42.052284,
+      "Longitude": -83.388068,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.0
+    },
+    {
+      "LocationID": "18903",
+      "SiteName": "Barron Area School District- Barron High School",
+      "HealthCenterName": "LAKES COMMUNITY HEALTH CENTER, INC THE",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1050 E Woodland Ave",
+      "SiteCity": "Barron",
+      "StateAbbreviation": "WI",
+      "PostalCode": "54812-1762",
+      "TelephoneNumber": "715-537-5627",
+      "WebAddress": null,
+      "Latitude": 45.39795354,
+      "Longitude": -91.84389954,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 4.5
+    },
+    {
+      "LocationID": "33476",
+      "SiteName": "Westchester Enriched Sciences Magnets",
+      "HealthCenterName": "WESTSIDE FAMILY HEALTH CENTER",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "7400 W Manchester Ave",
+      "SiteCity": "Los Angeles",
+      "StateAbbreviation": "CA",
+      "PostalCode": "90045-2322",
+      "TelephoneNumber": "310-338-2400",
+      "WebAddress": null,
+      "Latitude": 33.95967374,
+      "Longitude": -118.4269398,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 5.0
+    },
+    {
+      "LocationID": "34860",
+      "SiteName": "CVCH Eastmont Junior High School Health Center",
+      "HealthCenterName": "COLUMBIA VALLEY COMMUNITY HEALTH",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "905 8th St NE",
+      "SiteCity": "East Wenatchee",
+      "StateAbbreviation": "WA",
+      "PostalCode": "98802-4615",
+      "TelephoneNumber": "509-662-6000",
+      "WebAddress": "www.cvch.org",
+      "Latitude": 47.41673748,
+      "Longitude": -120.27317,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 5.0
+    },
+    {
+      "LocationID": "34014",
+      "SiteName": "HealthPoint - MHMR",
+      "HealthCenterName": "BRAZOS VALLEY COMMUNITY ACTION AGENCY, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "804 S Texas Ave",
+      "SiteCity": "Bryan",
+      "StateAbbreviation": "TX",
+      "PostalCode": "77803-3946",
+      "TelephoneNumber": "979-596-5828",
+      "WebAddress": null,
+      "Latitude": 30.66649442,
+      "Longitude": -96.37113676,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 5.0
+    },
+    {
+      "LocationID": "31912",
+      "SiteName": "Gallatin Middle School Based Health Center",
+      "HealthCenterName": "NORTHWEST HEALTH SERVICES INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "600 S Olive St",
+      "SiteCity": "Gallatin",
+      "StateAbbreviation": "MO",
+      "PostalCode": "64640-9471",
+      "TelephoneNumber": "660-663-2172",
+      "WebAddress": null,
+      "Latitude": 39.90966222,
+      "Longitude": -93.97083409,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 5.5
+    },
+    {
+      "LocationID": "26813",
+      "SiteName": "Salud Baker Central School",
+      "HealthCenterName": "SALUD FAMILY HEALTH, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "300 Lake St",
+      "SiteCity": "Fort Morgan",
+      "StateAbbreviation": "CO",
+      "PostalCode": "80701-3118",
+      "TelephoneNumber": "303-697-2583",
+      "WebAddress": "saludclinic.org",
+      "Latitude": 40.25054386,
+      "Longitude": -103.7967605,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 6.0
+    },
+    {
+      "LocationID": "26989",
+      "SiteName": "Lilac School",
+      "HealthCenterName": "NEIGHBORHOOD HEALTHCARE",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "30109 Lilac Rd",
+      "SiteCity": "Valley Center",
+      "StateAbbreviation": "CA",
+      "PostalCode": "92082-3318",
+      "TelephoneNumber": "760-520-8300",
+      "WebAddress": null,
+      "Latitude": 33.25673959,
+      "Longitude": -117.0692206,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 6.0
+    },
+    {
+      "LocationID": "28632",
+      "SiteName": "AltaMed Dental Group at Esplanade Elementary School",
+      "HealthCenterName": "ALTAMED HEALTH SERVICES CORPORATION",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "381 N Esplanade St",
+      "SiteCity": "Orange",
+      "StateAbbreviation": "CA",
+      "PostalCode": "92869-2909",
+      "TelephoneNumber": "888-499-9303",
+      "WebAddress": "www.altamed.org",
+      "Latitude": 33.79332322,
+      "Longitude": -117.8100441,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 6.0
+    },
+    {
+      "LocationID": "32408",
+      "SiteName": "Marin City Health and Wellness Dental Van",
+      "HealthCenterName": "MARIN CITY HEALTH AND WELLNESS CENTER",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "630 Drake Ave",
+      "SiteCity": "Sausalito",
+      "StateAbbreviation": "CA",
+      "PostalCode": "94965-1107",
+      "TelephoneNumber": "415-339-8813",
+      "WebAddress": null,
+      "Latitude": 37.87340482,
+      "Longitude": -122.5150829,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 6.0
+    },
+    {
+      "LocationID": "29767",
+      "SiteName": "AltaMed Behavioral Health at Animo Ellen Ochoa Charter Middle School",
+      "HealthCenterName": "ALTAMED HEALTH SERVICES CORPORATION",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "4360 Dozier St",
+      "SiteCity": "Los Angeles",
+      "StateAbbreviation": "CA",
+      "PostalCode": "90022-1404",
+      "TelephoneNumber": "855-425-1777",
+      "WebAddress": null,
+      "Latitude": 34.04145249,
+      "Longitude": -118.1717659,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 6.0
+    },
+    {
+      "LocationID": "35390",
+      "SiteName": "Mobile Dental Unit #2",
+      "HealthCenterName": "EXCELTH, INCORPORATED",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "9900 Lake Forest Blvd STE F",
+      "SiteCity": "New Orleans",
+      "StateAbbreviation": "LA",
+      "PostalCode": "70127-2609",
+      "TelephoneNumber": "504-620-8201",
+      "WebAddress": "www,excelth.com",
+      "Latitude": 30.03174648,
+      "Longitude": -89.97473539,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 6.0
+    },
+    {
+      "LocationID": "21022",
+      "SiteName": "College Park Elementary Community Clinic",
+      "HealthCenterName": "HEART OF FLORIDA HEALTH CENTER",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1330 SW 33rd Ave",
+      "SiteCity": "Ocala",
+      "StateAbbreviation": "FL",
+      "PostalCode": "34474-2853",
+      "TelephoneNumber": "352-291-4057 x51347",
+      "WebAddress": null,
+      "Latitude": 29.17499507,
+      "Longitude": -82.17714306,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 7.0
+    },
+    {
+      "LocationID": "19714",
+      "SiteName": "Sunset Mobile Medical Unit",
+      "HealthCenterName": "SUNSET COMMUNITY HEALTH CENTER, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "115 North Somerton Avenue",
+      "SiteCity": "Somerton",
+      "StateAbbreviation": "AZ",
+      "PostalCode": "85350",
+      "TelephoneNumber": "928-819-8999",
+      "WebAddress": "https://mysunsethealth.org/",
+      "Latitude": 32.59690448,
+      "Longitude": -114.7098097,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 7.0
+    },
+    {
+      "LocationID": "27528",
+      "SiteName": "Mary Ford Early Learning and Family Center",
+      "HealthCenterName": "FETTER HEALTH CARE NETWORK, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "3180 Thomasina Mcpherson Blvd",
+      "SiteCity": "North Charleston",
+      "StateAbbreviation": "SC",
+      "PostalCode": "29405-8283",
+      "TelephoneNumber": "843-745-7131",
+      "WebAddress": "https://www.ccsdschools.com/maryford",
+      "Latitude": 32.84860151,
+      "Longitude": -79.9771964,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 7.0
+    },
+    {
+      "LocationID": "21338",
+      "SiteName": "AtlantiCare Health Services - Wellness Center",
+      "HealthCenterName": "ATLANTICARE HEALTH SERVICES, INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1401 Atlantic Ave STE 1600",
+      "SiteCity": "Atlantic City",
+      "StateAbbreviation": "NJ",
+      "PostalCode": "08401-7001",
+      "TelephoneNumber": "609-572-8220",
+      "WebAddress": null,
+      "Latitude": 39.36187052,
+      "Longitude": -74.42883667,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 8.0
+    },
+    {
+      "LocationID": "21200",
+      "SiteName": "West Harlem",
+      "HealthCenterName": "WILLIAM F. RYAN COMMUNITY HEALTH CENTER, INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "138 W 143rd St",
+      "SiteCity": "New York",
+      "StateAbbreviation": "NY",
+      "PostalCode": "10030-1615",
+      "TelephoneNumber": "212-749-1820",
+      "WebAddress": null,
+      "Latitude": 40.8198172,
+      "Longitude": -73.93902364,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 8.0
+    },
+    {
+      "LocationID": "19155",
+      "SiteName": "FMC SBHC Brooke Intermediate North",
+      "HealthCenterName": "CHANGE INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1098 Jefferson St",
+      "SiteCity": "Follansbee",
+      "StateAbbreviation": "WV",
+      "PostalCode": "26037-1311",
+      "TelephoneNumber": "304-527-7461",
+      "WebAddress": null,
+      "Latitude": 40.33102313,
+      "Longitude": -80.59447462,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 8.0
+    },
+    {
+      "LocationID": "21878",
+      "SiteName": "Elders Lodge",
+      "HealthCenterName": "INDIAN HEALTH BOARD OF MINNEAPOLIS, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1500 Magnolia Ave E",
+      "SiteCity": "Saint Paul",
+      "StateAbbreviation": "MN",
+      "PostalCode": "55106-2894",
+      "TelephoneNumber": "651-756-7085",
+      "WebAddress": null,
+      "Latitude": 44.97348948,
+      "Longitude": -93.03727611,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 8.0
+    },
+    {
+      "LocationID": "23439",
+      "SiteName": "School District of Ashland - Ashland High School",
+      "HealthCenterName": "LAKES COMMUNITY HEALTH CENTER, INC THE",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1900 Beaser Ave",
+      "SiteCity": "Ashland",
+      "StateAbbreviation": "WI",
+      "PostalCode": "54806-3603",
+      "TelephoneNumber": "715-685-2200 x20685",
+      "WebAddress": null,
+      "Latitude": 46.571156,
+      "Longitude": -90.8855725,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 8.0
+    },
+    {
+      "LocationID": "23578",
+      "SiteName": "JRF Community Health Center-Mobile Unit",
+      "HealthCenterName": "THE JEWISH RENAISSANCE FOUNDATION",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "1931 Oak Tree Rd",
+      "SiteCity": "Edison",
+      "StateAbbreviation": "NJ",
+      "PostalCode": "08820-2072",
+      "TelephoneNumber": "732-482-9600",
+      "WebAddress": "www.jrfnj.org/chc",
+      "Latitude": 40.57362851,
+      "Longitude": -74.36359872,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 8.0
+    },
+    {
+      "LocationID": "24676",
+      "SiteName": "North Knox Primary",
+      "HealthCenterName": "GOOD SAMARITAN FAMILY HEALTH CENTER INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC) Look-Alike",
+      "SiteAddress": "215 E 4th St FL 1",
+      "SiteCity": "Bicknell",
+      "StateAbbreviation": "IN",
+      "PostalCode": "47512-1803",
+      "TelephoneNumber": "812-735-2547",
+      "WebAddress": null,
+      "Latitude": 38.7753261,
+      "Longitude": -87.30748931,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 8.0
+    },
+    {
+      "LocationID": "23902",
+      "SiteName": "ASU Mid South Community College",
+      "HealthCenterName": "EAST ARKANSAS FAMILY HEALTH CENTER, INC.",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "2000 W Broadway St Trlr I",
+      "SiteCity": "West Memphis",
+      "StateAbbreviation": "AR",
+      "PostalCode": "72301-3829",
+      "TelephoneNumber": "870-735-3842",
+      "WebAddress": "eafhc.org",
+      "Latitude": 35.14655568,
+      "Longitude": -90.21813357,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 8.0
+    },
+    {
+      "LocationID": "24060",
+      "SiteName": "MobileMed Gatihersburg/Ascension House Van",
+      "HealthCenterName": "MOBILE MEDICAL CARE INC",
+      "HealthCenterType": "Federally Qualified Health Center (FQHC)",
+      "SiteAddress": "202 S Summit Ave",
+      "SiteCity": "Gaithersburg",
+      "StateAbbreviation": "MD",
+      "PostalCode": "20877-3358",
+      "TelephoneNumber": "301-493-2400",
+      "WebAddress": "mobilemedicalcare.org",
+      "Latitude": 39.13726908,
+      "Longitude": -77.19427077,
+      "OperationalScheduleDescription": "Unknown",
+      "OperatingHoursPerWeek": 8.0
+    }
+  ]
+}

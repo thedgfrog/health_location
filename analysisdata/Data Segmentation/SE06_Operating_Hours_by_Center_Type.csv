@@ -1,0 +1,11 @@
+﻿HealthCenterTypeDescription,OperatingHoursSegment,TotalHealthCenters,PercentageWithinCenterType
+Administrative,Low,40,5.72
+Administrative,Medium,236,33.76
+Administrative,High,44,6.29
+Administrative,No Available Hours,379,54.22
+Administrative/Service Delivery Site,Low,56,6.07
+Administrative/Service Delivery Site,Medium,425,46.10
+Administrative/Service Delivery Site,High,441,47.83
+Service Delivery Site,Low,573,38.25
+Service Delivery Site,Medium,725,48.40
+Service Delivery Site,High,200,13.35
