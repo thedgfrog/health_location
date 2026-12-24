@@ -72,6 +72,11 @@ base = (spark.sql("""
 """).dropDuplicates(["HealthCenterNumber", "LocationID"]).toPandas())
 print(f"Base sites: {len(base)}")
 
+# Bản streaming gốc chỉ phủ ~8.370 site (1.300 centers) — lấy mẫu cùng quy mô,
+# cố định random_state=42 để tái lập (đã đo: ~1.390 centers, gold ~1.800 county).
+base = base.sample(n=8370, random_state=42).reset_index(drop=True)
+print(f"Sampled sites: {len(base)}")
+
 VOL_DIR = "/Volumes/healthcare_location/default/streaming/incoming_flat"
 try:
     os.makedirs(VOL_DIR, exist_ok=True)
@@ -81,22 +86,28 @@ except Exception as e:
 
 N_BATCHES, N_PER_BATCH = 8, 5000
 START = datetime.datetime(2026, 12, 23, 8, 0, 0)
+# Tên file có timestamp để chạy lại KHÔNG ghi đè batch cũ (tránh Auto Loader ingest 2 lần cùng path)
+RUN_TAG = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d_%H%M%S")
+
+def nz(v):
+    """NaN/None -> None: json.dumps(NaN) sẽ ghi token NaN không hợp lệ trong JSON."""
+    return None if v is None or (isinstance(v, float) and pd.isna(v)) else v
 
 def rec(row, event_type, hours, county, seq):
     return {
         "event_id": f"evt_{seq:07d}",
         "batch_id": 0,  # gán khi ghi file
         "event_type": event_type,
-        "HealthCenterNumber": row.HealthCenterNumber,
-        "HealthCenterName": row.HealthCenterName,
-        "LocationID": row.LocationID,
-        "SiteAddress": row.SiteAddress,
-        "SiteCity": row.SiteCity,
-        "SiteStateAbbreviation": row.SiteStateAbbreviation,
-        "StateName": row.StateName,
+        "HealthCenterNumber": nz(row.HealthCenterNumber),
+        "HealthCenterName": nz(row.HealthCenterName),
+        "LocationID": nz(row.LocationID),
+        "SiteAddress": nz(row.SiteAddress),
+        "SiteCity": nz(row.SiteCity),
+        "SiteStateAbbreviation": nz(row.SiteStateAbbreviation),
+        "StateName": nz(row.StateName),
         "CountyName": county,
         "CountyFIPS": int(row.CountyFIPS) if pd.notna(row.CountyFIPS) else None,
-        "StateFIPSCode": row.StateFIPSCode,
+        "StateFIPSCode": nz(row.StateFIPSCode),
         "Latitude": float(row.Latitude) if pd.notna(row.Latitude) else None,
         "Longitude": float(row.Longitude) if pd.notna(row.Longitude) else None,
         "OperatingHoursPerWeek": hours,
@@ -137,7 +148,7 @@ for b in range(1, N_BATCHES + 1):
     chunk = events[(b - 1) * N_PER_BATCH: b * N_PER_BATCH]
     for e in chunk:
         e["batch_id"] = b
-    path = f"{VOL_DIR}/batch_{b:02d}.json"
+    path = f"{VOL_DIR}/run_{RUN_TAG}_batch_{b:02d}.json"
     with open(path, "wb") as fh:
         fh.write("\n".join(json.dumps(e, ensure_ascii=False) for e in chunk).encode("utf-8"))
         fh.flush()
@@ -158,7 +169,8 @@ display(check.groupBy("batch_id").count().orderBy("batch_id"))
 # MAGIC 1. Tạo Lakeflow SDP pipeline `healthcare-access-streaming`: catalog `healthcare_location`,
 # MAGIC    source code = thư mục chứa 3 file SQL trong `bigdata/pipeline/` (globs `bronze/**`, `silver/**`, `gold/**`).
 # MAGIC 2. Chạy update pipeline -> bronze (kỳ vọng ~39.800 dòng sau khi drop ~0,5% bẩn),
-# MAGIC    silver (~8.370 site mới nhất), gold `healthcare_access_summary_v2` (~1.614 county).
+# MAGIC    silver (~8.370 site mới nhất), gold `healthcare_access_summary_v2` (~1.800 county;
+# MAGIC    đã đo với random_state=42 — khác số 1.614 của bản gốc vì sample khác).
 # MAGIC 3. Import `bigdata/ml/ml_healthcare_desert_training.py` làm notebook rồi chạy (train + ghi bảng predictions).
 # MAGIC 4. Deploy app từ `bigdata/app/` qua Databricks Apps (set `DW_WAREHOUSE_ID` trong `app.yaml`,
 # MAGIC    cấp quyền UC cho app service principal bằng UUID).
