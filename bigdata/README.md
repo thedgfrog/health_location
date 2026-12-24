@@ -31,6 +31,9 @@ bigdata/
 │   ├── requirements.txt       # flask + databricks-sdk
 │   ├── templates/index.html   # UI tiếng Việt: Leaflet map, stat cards, bảng desert
 │   └── BIG_DATA_REPORT.txt    # Báo cáo end-to-end đầy đủ của dự án
+├── setup/            # Notebook setup dữ liệu end-to-end (chạy trước tiên)
+│   └── 00_setup_end_to_end.py # Census 2023 (SUMLEV=50) + sinh 40.000 event
+│                               # streaming JSON vào volume, kèm kiểm chứng
 └── ml/                # Machine Learning
     └── ml_healthcare_desert_training.py  # Notebook source (dạng .py):
                                            # RandomForest 100 cây phân loại desert
@@ -60,8 +63,10 @@ bigdata/
 
 ## Cách chạy (trên Databricks)
 
-1. **Pipeline**: tạo Lakeflow SDP pipeline với 3 file SQL trong `pipeline/` (globs `bronze/**`, `silver/**`, `gold/**`), catalog `healthcare_location`, nguồn streaming volume như trên.
-2. **ML**: import `ml/ml_healthcare_desert_training.py` làm notebook và chạy trên compute serverless (lưu ý env `MLFLOW_DFS_TMP` trỏ tới UC Volume khi log Spark ML model; cell cuối OVERWRITE bảng predictions).
-3. **App**: tạo Databricks App từ thư mục `app/`, set `DW_WAREHOUSE_ID` trong `app.yaml`, cấp quyền `USE_CATALOG` + `USE_SCHEMA` + `SELECT` trên catalog/schema cho app service principal (dùng UUID, không dùng display name).
+0. **Điều kiện trước**: healthcare DW (star schema trong `healthcare_location.gold`) phải đã dựng — dùng `notebooks/` trong repo này + dữ liệu gốc `Health_Center_Service.csv` (không commit kèm repo).
+1. **Setup dữ liệu**: import `setup/00_setup_end_to_end.py` làm notebook rồi chạy trên compute serverless — tạo schema/volume, tải bảng dân số Census 2023 (SUMLEV=50) và sinh 40.000 event streaming JSON (8 batch) vào volume, có cell kiểm chứng.
+2. **Pipeline**: tạo Lakeflow SDP pipeline với 3 file SQL trong `pipeline/` (globs `bronze/**`, `silver/**`, `gold/**`), catalog `healthcare_location`, nguồn streaming volume như trên.
+3. **ML**: import `ml/ml_healthcare_desert_training.py` làm notebook và chạy trên compute serverless (lưu ý env `MLFLOW_DFS_TMP` trỏ tới UC Volume khi log Spark ML model; cell cuối OVERWRITE bảng predictions).
+4. **App**: tạo Databricks App từ thư mục `app/`, set `DW_WAREHOUSE_ID` trong `app.yaml`, cấp quyền `USE_CATALOG` + `USE_SCHEMA` + `SELECT` trên catalog/schema cho app service principal (dùng UUID, không dùng display name).
 
 Chi tiết đầy đủ (số liệu, bài học triển khai, lỗi đã gặp & cách sửa): xem `app/BIG_DATA_REPORT.txt`.
