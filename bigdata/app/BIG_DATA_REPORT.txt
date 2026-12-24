@@ -1,0 +1,221 @@
+================================================================================
+BÁO CÁO END-TO-END: HEALTHCARE ACCESS INTELLIGENCE (BIG DATA PROJECT)
+Cập nhật: 24/12/2026 | Workspace: Databricks (user nguyenvanhoang125dn@gmail.com)
+================================================================================
+
+1. TỔNG QUAN DỰ ÁN
+--------------------------------------------------------------------------------
+Dự án big data end-to-end trên nền healthcare data warehouse hiện có
+(catalog healthcare_location), gồm 4 tầng:
+
+    (1) Nguồn dữ liệu mô phỏng (streaming JSON) + dân số Census 2023
+    (2) Lakeflow Spark Declarative Pipeline (SDP): bronze -> silver -> gold
+    (3) Machine Learning: phân loại healthcare desert theo huyện (county)
+    (4) Web app "Healthcare Access Intelligence": trực quan hoá + bản đồ
+
+Mục tiêu: đo điểm truy cập y tế theo HUYỆN (county), phát hiện vùng thiếu dịch
+vụ (healthcare desert) bằng cả luật thống kê lẫn mô hình ML, hiển thị trên
+bản đồ tương tác.
+
+Kiến trúc tổng thể (flow dữ liệu):
+
+  Volume streaming (JSON, 40.000 events)
+        -> SDP bronze_events (STREAM, expectations lọc dữ liệu bẩn)
+        -> SDP silver_events (AUTO CDC, SCD TYPE 1)
+        -> SDP gold.healthcare_access_summary_v2 (MV, join Census + dim_location)
+        -> ML county_access_ml_predictions (RandomForest, Spark ML + MLflow)
+        -> Flask app (Databricks Apps) truy vấn SQL warehouse qua databricks-sdk
+        -> UI Leaflet map + stat cards + bảng desert + chi tiết huyện
+
+
+2. NGUỒN DỮ LIỆU
+--------------------------------------------------------------------------------
+2.1. Sự kiện streaming HRSA/CDC (mô phỏng)
+- Volume: /Volumes/healthcare_location/default/streaming/incoming_flat/
+- 8 batch file x 5.000 = 40.000 sự kiện JSON (70% UPDATE jitter giờ làm việc,
+  30% INSERT, ~0,5% dữ liệu bẩn: giờ âm / thiếu county).
+- Bài học kỹ thuật: Spark df.write.json(".../batch_X.json") tạo ra THƯ MỤC cùng
+  tên -> reader JSON lỗi UNABLE_TO_INFER_SCHEMA; phải ghi file phẳng đơn lẻ.
+
+2.2. Dân số Census 2023 (không cần API key)
+- Nguồn: co-est2023-alldata.csv (Census Popest 2020-2023).
+- Lọc SUMLEV=50 (chỉ county-level, 3.144 dòng); lần đầu không lọc đã lẫn dòng
+  tóm tắt cấp bang.
+- Bảng: healthcare_location.gold.census_population_counties
+  (state_fips, county_fips3 lpad, state_name, county_name, population_2023).
+- Join theo tên UPPER(StateName/CountyName): khớp 2.289/2.289 nhãn huyện của DW.
+
+2.3. Data warehouse gốc (tầng đã có từ trước)
+- Catalog healthcare_location, schema gold: dim_location, dim_status,
+  dim_schedule, dim_health_center, fact_health_center_schedule,
+  fact_health_center_site.
+
+
+3. PIPELINE LAKEFLOW SPARK DECLARATIVE (SDP)
+--------------------------------------------------------------------------------
+- Pipeline: "healthcare-access-streaming"
+  (id 52b3297d-b98f-4a0d-a6d9-26e569bb9e60, catalog healthcare_location)
+- Source code: /Users/nguyenvanhoang125dn@gmail.com/healthcare-access-streaming
+- Trạng thái 24/12/2026: IDLE; update gần nhất COMPLETED
+  (update_id 3298945b-1ba7-4404-ad42-1ab1f32cdbc3); update trước đó FAILED
+  (đã khắc phục).
+
+Các tầng:
+- Bronze: healthcare_location.lakehouse.bronze_events — STREAM read_files JSON,
+  expectations: DROP hàng có giờ âm, WARN khi thiếu county.
+- Silver: healthcare_location.lakehouse.silver_events — AUTO CDC,
+  KEYS(HealthCenterNumber, LocationID), SEQUENCE BY event_time, SCD TYPE 1
+  (giữ trạng thái MỚI NHẤT của mỗi site).
+- Gold MV: healthcare_location.gold.healthcare_access_summary_v2 (grain HUYỆN,
+  1 dòng = 1 county). Join census theo tên; population_2023, centers_per_100k,
+  vùng HHS qua MAX(dim_location); access_score có thành phần 0,15 theo per-100k.
+
+Số liệu đã xác minh lại bằng SQL ngày 24/12/2026:
+- Bronze: 39.336 dòng (đã loại ~664 dòng bẩn từ 40.000).
+- Silver: 8.371 dòng; 1.300 centers phân biệt.
+- Gold:   1.614 dòng county (đồng nhất với bản báo cáo 23/12).
+
+Bài học triển khai:
+- Temp view SDP SQL phải là CREATE TEMPORARY VIEW (không có OR REFRESH).
+- Pipeline library globs ban đầu chỉ transformations/**; bổ sung globs
+  bronze/silver/gold/** qua editPipelineSettings.
+- QUALIFY cột sau khi thêm join thứ 2 (tránh AMBIGUOUS_REFERENCE).
+- Bảng bronze/silver vật lý nằm ở schema lakehouse; MV gold publish sang gold.
+
+
+4. MACHINE LEARNING — PHÂN LOẠI HEALTHCARE DESERT
+--------------------------------------------------------------------------------
+- Mô hình: RandomForest 100 cây (Spark ML, serverless).
+- Nhãn: access_score < 25 = desert.
+- Features: centers, locations, avg_hours, missing_pct, population, per100k
+  (median-impute cho giá trị thiếu).
+- Kết quả test: AUC 0.9986; accuracy/F1 ~97,9%; desert recall 66/69,
+  precision 66/69.
+- MLflow: run a759fcd364ae454681ed968e20aa96d8, experiment healthcare-access-ml
+  (lưu ý: log_model trên serverless SparkML cần env MLFLOW_DFS_TMP=/Volumes/...).
+- Bảng dự báo: healthcare_location.gold.county_access_ml_predictions
+  (county_label, ml_class, ml_desert_prob).
+- Kiểm chứng 24/12/2026: 1.614 dòng; 372 huyện ML đánh dấu desert;
+  368 huyện theo luật access_score < 25 (gần khớp, chênh lệch nhỏ ở biên).
+- Kỹ thuật: cột probability là VectorUDT — element_at và vector_to_array đều
+  lỗi trên Spark Connect này; extract trong pandas (v[1]).
+
+
+5. WEB APP — HEALTHCARE ACCESS INTELLIGENCE
+--------------------------------------------------------------------------------
+5.1. Thông tin định danh
+- App Databricks Apps: healthcare-access-intelligence
+  (app id 2e1f8ef5-645d-4080-97f6-57c0ce106cec,
+  SP app-2yx5vg, id 71522530203230).
+- URL: https://healthcare-access-intelligence-7474659463364591.aws.databricksapps.com
+- Source: /Users/nguyenvanhoang125dn@gmail.com/healthcare-access-intelligence
+  (app.py, app.yaml, requirements.txt, templates/index.html).
+- Compute size MEDIUM; trạng thái 24/12/2026: compute ACTIVE (1 instance),
+  app RUNNING (1 instance).
+- Deployment đang hoạt động: 01f1feef5b5019f096d91090a687e365 (16:39 23/12/2026)
+  — SUCCEEDED, "Traffic switched successfully"; scan có findings (2 cảnh báo
+  Semgrep, xem mục 7), 0 findings bị omit.
+
+5.2. Kiến trúc kỹ thuật
+- Backend: Flask (app.py) + databricks-sdk WorkspaceClient, chạy SQL qua
+  statement_execution trên SQL warehouse ed191c060d34a561
+  (env DW_WAREHOUSE_ID khai báo trong app.yaml).
+- wait_timeout 50s mỗi truy vấn; parse data_array RAW theo type_text
+  (NULL -> None, ép kiểu double/int an toàn).
+- Chống SQL injection: chuỗi từ người dùng qua sql_str() (escape nháy đơn
+  thành hai nháy); limit bị kẹp 1..100.
+- Frontend: HTML/JS thuần + Leaflet 1.9.4 (OpenStreetMap tiles), UI tiếng Việt.
+
+5.3. API endpoints
+    /               — trang chính (render index.html)
+    /api/options     — dropdown Bang (58) + Vùng HHS (10) từ summary_v2
+    /api/summary     — toàn bộ county + ML (1.618 dòng sau LEFT JOIN) cho bản đồ
+                       & 7 stat cards; bỏ county không có centroid
+    /api/deserts     — top-N huyện access_score thấp nhất (mặc định 20, max 100),
+                       lọc theo state/region, ORDER BY access_score ASC
+    /api/county      — chi tiết 1 huyện theo county_label (LIMIT 1)
+- Bảng backend: healthcare_access_summary_v2 LEFT JOIN
+  county_access_ml_predictions ON county_label.
+
+5.4. Chức năng UI
+- 7 stat cards: số huyện (1.614), điểm truy cập TB (44,3), site locations,
+  bản ghi thiếu giờ (tổng), dân số phục vụ 2023, huyện desert theo ML (372),
+  huyện điểm thấp nhất (PR - Cidra Municipio).
+- Bản đồ circleMarker theo centroid county, màu theo access_score:
+  >=75 xanh đậm (tốt), 50-75 xanh nhạt, 25-50 cam, <25 đỏ (desert tiềm năng),
+  unknown/other xám; legend góc phải; popup + nút "Xem chi tiết".
+- Bộ lọc: Bang, Vùng HHS, số huyện hiển thị (limit); nút Áp dụng / Đặt lại.
+- Bảng Healthcare Deserts: thứ hạng, centers, locations, dân số,
+  centers/100k, % thiếu giờ, điểm, badge ML: Desert / ML: OK.
+- Panel Chi tiết huyện: FIPS, vùng HHS, giờ TB/tuần, bản ghi lịch, tỷ lệ thiếu
+  giờ, phân loại ML kèm xác suất desert.
+
+5.5. Điểm truy cập thấp nhất đã xác minh (healthcare desert tiềm năng)
+- PR - Cidra Municipio: 0,5 điểm (dân số không khớp census)
+- NJ - Burlington County: 0,6 (per100k 0,21)
+- PR - Morovis Municipio: 1,6
+- NH - Merrimack County: 3,6 ... theo thứ tự access_score tăng dần.
+
+5.6. Các lỗi đã gặp & đã sửa trong quá trình build app
+- UC grant theo tên hiển thị SP FAILS (PRINCIPAL_DOES_NOT_EXIST) — phải dùng
+  UUID; Auto Mode chặn GRANT do agent phát ra, user tự chạy grant.
+- ESCAPE '\\' trong LIKE là parse error Spark -> LIKE '%' || literal || '%'.
+- res.status.state là ENUM — so sánh chuỗi 'SUCCEEDED' luôn sai; dùng
+  getattr(state, 'value', state).
+- data_array trả giá trị RAW (NULL->None) không phải JSON-encoded; parse theo
+  type_text (json.loads lỗi).
+- Cột StateAbbreviation không tồn tại trong summary_v2 -> /api/options lỗi
+  UNRESOLVED_COLUMN; đã sửa thành SiteStateAbbreviation AS StateAbbreviation
+  (có trong app.py hiện tại — deployment 16:39 23/12 đã chứa bản sửa này).
+
+
+6. KIỂM CHỨNG HIỆN TRẠI NGÀY 24/12/2026 (SQL TRỰC TIẾP TRÊN WAREHOUSE)
+--------------------------------------------------------------------------------
+Mọi con số dưới đây chạy bằng REST statement execution API lên warehouse
+ed191c060d34a561, ngày 24/12/2026:
+- healthcare_access_summary_v2 ........ 1.614 dòng
+- county_access_ml_predictions ........ 1.614 dòng (372 ml_class = 1)
+- Số bang phân biệt .................... 58
+- Số vùng HHS phân biệt ................ 10
+- LEFT JOIN cho /api/summary ........... 1.618 dòng (4 label trùng, xem mục 7)
+- access_score trung bình .............. 44,3
+- Huyện điểm thấp nhất ................. PR - Cidra Municipio
+- bronze_events ....................... 39.336 dòng
+- silver_events ....................... 8.371 dòng / 1.300 centers
+- Luật access_score < 25 ............... 368 huyện
+- census_population_counties ........... 3.144 dòng
+- App: compute ACTIVE, app RUNNING (1 instance), deployment SUCCEEDED.
+=> Toàn bộ chuỗi: nguồn -> pipeline -> ML -> app đều nhất quán và đang hoạt động.
+
+
+7. VẤN ĐỀ CÒN MỞ / KHUYẾN NGHỊ
+--------------------------------------------------------------------------------
+- 2 cảnh báo Semgrep mức ERROR (sql-injection.fstring-select) trong app.py
+  (/api/options): SELECT dựng bằng f-string, nhưng chuỗi chèn chỉ là tên bảng
+  hằng số; input người dùng đã qua sql_str() escape — rủi ro thực tế thấp.
+  Khuyến nghị: chuyển sang StatementParameterListItem (parameterized queries)
+  để sạch finding khi scan.
+- county_label có vài dòng trùng (join 1.618 từ 1.614x1.614) — /api/county dùng
+  LIMIT 1 nên an toàn; bản đồ có thể hiển thị ~4 marker dư. Khuyến nghị: dedup
+  county_label ở tầng gold (ROW_NUMBER) để khớp grain 1 dòng/county.
+- Update pipeline trước bản COMPLETED gần nhất từng FAILED — nếu thêm CDC batch
+  mới vào volume, chạy lại update và kiểm tra quality expectations.
+- Compute app MEDIUM đang chạy 24/7 — cân nhắc apps stop khi không dùng để tiết
+  kiệm chi phí (dữ liệu gold vẫn truy vấn được bình thường trên warehouse).
+- Mô hình ML: nhãn train sinh từ chính access_score (quy tắc) — ml_class thực
+  chất học lại quy tắc; để tăng giá trị, cân nhắc nhãn độc lập (vd: khoảng cách
+  di chuyển thực tế, tỷ lệ uninsured).
+
+
+8. KẾT LUẬN
+--------------------------------------------------------------------------------
+Pipeline end-to-end HOÀN THÀNH và đang chạy: dữ liệu streaming mô phỏng vào
+volume -> SDP bronze/silver/gold -> gold MV 1.614 huyện + census + ML desert
+-> web app trực quan hoá (bản đồ, stat cards, bảng desert, chi tiết huyện).
+Toàn bộ số liệu quan trọng được xác minh bằng nhiều đường độc lập (SQL warehouse
+gốc + query.history + REST statement execution; ngày 24/12 kiểm chứng lại toàn
+bộ bằng SQL trực tiếp). Hệ thống sẵn sàng để demo và tiếp tục phát triển.
+
+================================================================================
+HẾT BÁO CÁO
+================================================================================

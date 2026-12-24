@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Healthcare Access Intelligence</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root { --primary: #1b6e4b; --bg: #f5f6f8; --card: #ffffff; --border: #e2e5ea; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: #1f2330; }
+    header { background: #0f2a1d; color: #fff; padding: 18px 28px; }
+    header h1 { margin: 0; font-size: 22px; }
+    header p { margin: 4px 0 0; color: #a8c3b3; font-size: 13px; }
+    main { padding: 20px 28px; max-width: 1500px; margin: 0 auto; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .stat .num { font-size: 22px; font-weight: 700; color: var(--primary); }
+    .stat .lbl { font-size: 12px; color: #6b7280; margin-top: 2px; }
+    .filters { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end; margin-bottom: 14px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 12px; font-weight: 600; color: #545b6e; }
+    .field select, .field input { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; }
+    .btn { padding: 9px 18px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e9ebf0; color: #333; }
+    .content { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr); gap: 16px; }
+    @media (max-width: 900px) { .content { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .panel h2 { margin: 0; padding: 12px 16px; font-size: 14px; border-bottom: 1px solid var(--border); background: #fafbfc; }
+    .table-wrap { max-height: 560px; overflow: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+    th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { position: sticky; top: 0; background: #f2f4f7; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; color: #545b6e; }
+    tr:hover td { background: #f8f9fb; }
+    #map { height: 560px; }
+    #status { padding: 8px 16px; font-size: 13px; color: #98a0b3; display: none; }
+    .placeholder { padding: 40px 16px; text-align: center; color: #98a0b3; font-size: 13px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; color: #fff; }
+    .link { color: var(--primary); cursor: pointer; text-decoration: underline; background: none; border: none; font-size: inherit; padding: 0; }
+    .legend { background: #fff; padding: 10px 12px; border-radius: 8px; box-shadow: 0 1px 5px rgba(0,0,0,.2); font-size: 12px; line-height: 1.7; }
+    .legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .detail { padding: 14px 16px; font-size: 13px; }
+    .detail dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+    .detail dt { color: #6b7280; }
+    .detail dd { margin: 0; font-weight: 600; }
+    .leaflet-popup-content { font-size: 12px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Healthcare Access Intelligence</h1>
+  <p>Điểm truy cập y tế theo huyện (county) trên kho dữ liệu healthcare_location.gold — phát hiện vùng thiếu dịch vụ (healthcare desert)</p>
+</header>
+
+<main>
+  <div class="stats">
+    <div class="stat"><div class="num" id="stCounties">—</div><div class="lbl">Số huyện được phân tích</div></div>
+    <div class="stat"><div class="num" id="stAvgScore">—</div><div class="lbl">Điểm truy cập trung bình</div></div>
+    <div class="stat"><div class="num" id="stLocations">—</div><div class="lbl">Site locations</div></div>
+    <div class="stat"><div class="num" id="stMissing">—</div><div class="lbl">Bản ghi thiếu giờ (tổng)</div></div>
+    <div class="stat"><div class="num" id="stPopulation">—</div><div class="lbl">Dân số phục vụ (2023)</div></div>
+    <div class="stat"><div class="num" id="stDesertsML">—</div><div class="lbl">Huyện desert (theo ML)</div></div>
+    <div class="stat"><div class="num" id="stWorst">—</div><div class="lbl">Huyện có điểm thấp nhất</div></div>
+  </div>
+
+  <form class="filters" id="filterForm">
+    <div class="field">
+      <label for="state">Bang</label>
+      <select id="state"><option value="">-- Tất cả --</option></select>
+    </div>
+    <div class="field">
+      <label for="region">Vùng HHS</label>
+      <select id="region"><option value="">-- Tất cả --</option></select>
+    </div>
+    <div class="field">
+      <label for="limit">Số huyện (danh sách desert)</label>
+      <input id="limit" type="number" min="1" max="100" value="20">
+    </div>
+    <button type="submit" class="btn btn-primary">Áp dụng</button>
+    <button type="button" class="btn btn-secondary" id="resetBtn">Đặt lại</button>
+  </form>
+
+  <div id="status">Đang tải dữ liệu…</div>
+
+  <div class="content">
+    <div class="panel">
+      <h2>Bản đồ điểm truy cập y tế theo huyện</h2>
+      <div id="map"></div>
+    </div>
+    <div class="panel">
+      <h2>Healthcare Deserts — huyện điểm thấp nhất</h2>
+      <div class="table-wrap" id="desertWrap"><div class="placeholder">Đang tải…</div></div>
+      <h2>Chi tiết huyện</h2>
+      <div class="detail" id="detailBox"><div class="placeholder">Bấm một huyện trên bản đồ hoặc trong bảng để xem chi tiết.</div></div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const map = L.map('map').setView([39.5, -98.35], 4);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  let allCounties = [];
+  let markers = [];
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function fmt(v) { return (v === null || v === undefined || v === '') ? '—' : v; }
+
+  function isUnknown(r) {
+    const c = (r.CountyName || '').trim().toLowerCase();
+    return !c || c === 'not determined';
+  }
+
+  function scoreColor(r) {
+    if (isUnknown(r)) return '#8a8f9c';
+    const s = r.access_score;
+    if (s >= 75) return '#2e7d32';
+    if (s >= 50) return '#9ccc65';
+    if (s >= 25) return '#fb8c00';
+    return '#c62828';
+  }
+
+  const legend = L.control({ position: 'bottomright' });
+  legend.onAdd = function () {
+    const div = L.DomUtil.create('div', 'legend');
+    div.innerHTML =
+      '<b>Điểm truy cập</b><br>' +
+      '<span class="sw" style="background:#2e7d32"></span>≥ 75 — tốt<br>' +
+      '<span class="sw" style="background:#9ccc65"></span>50–75<br>' +
+      '<span class="sw" style="background:#fb8c00"></span>25–50<br>' +
+      '<span class="sw" style="background:#c62828"></span>&lt; 25 — desert tiềm năng<br>' +
+      '<span class="sw" style="background:#8a8f9c"></span>Unknown/Other';
+    return div;
+  };
+  legend.addTo(map);
+
+  function clearMarkers() {
+    markers.forEach(m => map.removeLayer(m));
+    markers = [];
+  }
+
+  function renderMap(counties) {
+    clearMarkers();
+    counties.forEach(r => {
+      if (r.centroid_lat === null || r.centroid_lng === null) return;
+      const color = scoreColor(r);
+      const m = L.circleMarker([r.centroid_lat, r.centroid_lng], {
+        radius: 6,
+        color: '#ffffff',
+        weight: 1,
+        fillColor: color,
+        fillOpacity: 0.85
+      }).addTo(map);
+      m.bindPopup(
+        `<b>${esc(r.county_label)}</b><br>` +
+        `Điểm truy cập: <b>${esc(fmt(r.access_score))}</b><br>` +
+        `Centers: ${esc(fmt(r.centers))} · Locations: ${esc(fmt(r.locations))}<br>` +
+        `Dân số (2023): ${esc(fmt(r.population_2023))} · Centers/100k: ${esc(fmt(r.centers_per_100k))}<br>` +
+        `Giờ TB/tuần: ${esc(fmt(r.avg_hours_per_week))}<br>` +
+        `Thiếu giờ: ${esc(fmt(r.missing_hours_pct))}%` +
+        `<br><button class="link" onclick="showDetail('${esc(r.county_label).replace(/'/g, "&#39;")}')">Xem chi tiết</button>`
+      );
+      markers.push(m);
+    });
+  }
+
+  function renderDeserts(results) {
+    const wrap = document.getElementById('desertWrap');
+    if (!results.length) {
+      wrap.innerHTML = '<div class="placeholder">Không có dữ liệu khớp bộ lọc.</div>';
+      return;
+    }
+    const rows = results.map((r, i) => `
+      <tr data-label="${esc(r.county_label)}">
+        <td>${i + 1}</td>
+        <td><b>${esc(r.county_label)}</b></td>
+        <td>${esc(fmt(r.centers))}</td>
+        <td>${esc(fmt(r.locations))}</td>
+        <td>${esc(fmt(r.population_2023))}</td>
+        <td>${esc(fmt(r.centers_per_100k))}</td>
+        <td>${esc(fmt(r.missing_hours_pct))}%</td>
+        <td><span class="badge" style="background:${scoreColor(r)}">${esc(fmt(r.access_score))}</span></td>
+        <td><span class="badge" style="background:${r.ml_class === 1 ? '#6a1b9a' : '#546e7a'}">${r.ml_class === 1 ? 'ML: Desert' : 'ML: OK'}</span></td>
+        <td><button class="link" onclick="showDetail('${esc(r.county_label).replace(/'/g, "&#39;")}')">Chi tiết</button></td>
+      </tr>`).join('');
+    wrap.innerHTML = `<table>
+      <thead><tr><th>#</th><th>Huyện</th><th>Centers</th><th>Locations</th><th>Dân số</th><th>Centers/100k</th><th>Thiếu giờ</th><th>Điểm</th><th>ML</th><th></th></tr></thead>
+      <tbody>${rows}</tbody></table>`;
+  }
+
+  async function showDetail(label) {
+    const box = document.getElementById('detailBox');
+    box.innerHTML = '<div class="placeholder">Đang tải…</div>';
+    try {
+      const res = await fetch(`/api/county?label=${encodeURIComponent(label)}`);
+      const data = await res.json();
+      if (!res.ok) { box.innerHTML = `<div class="placeholder">${esc(data.error || 'Lỗi')}</div>`; return; }
+      const c = data.county;
+      const rows = [
+        ['Huyện', c.county_label],
+        ['Bang', c.StateName],
+        ['Vùng HHS', c.HHSRegionName ? `${fmt(c.HHSRegionName)} (Region ${fmt(c.HHSRegionCode)})` : '—'],
+        ['Số centers (site-level)', c.centers],
+        ['Số locations', c.locations],
+        ['Dân số (2023)', c.population_2023],
+        ['Centers/100k dân', c.centers_per_100k],
+        ['Phân loại ML', (c.ml_class === 0 || c.ml_class === 1) ? (c.ml_class === 1 ? `Desert — xác suất ${fmt(c.ml_desert_prob)}` : 'OK') : '—'],
+        ['Giờ TB/tuần', c.avg_hours_per_week],
+        ['Bản ghi lịch', c.schedule_records],
+        ['Bản ghi thiếu giờ', c.missing_hours_records],
+        ['Tỷ lệ thiếu giờ', c.missing_hours_pct !== null ? c.missing_hours_pct + '%' : '—'],
+        ['Điểm truy cập', c.access_score],
+        ['FIPS', c.CountyFIPS]
+      ];
+      box.innerHTML = '<dl>' + rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(fmt(v))}</dd>`).join('') + '</dl>';
+    } catch (e) {
+      box.innerHTML = `<div class="placeholder">Lỗi: ${esc(e)}</div>`;
+    }
+  }
+  window.showDetail = showDetail;
+
+  function updateStats(counties) {
+    const n = counties.length;
+    if (!n) return;
+    const scores = counties.map(c => c.access_score).filter(v => v !== null);
+    const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+    const worst = counties.reduce((a, b) => (b.access_score < a.access_score ? b : a));
+    const locs = counties.reduce((a, c) => a + (c.locations || 0), 0);
+    const miss = counties.reduce((a, c) => a + (c.missing_hours_pct !== null ? (c.missing_hours_pct / 100) * (c.schedule_records || 0) : 0), 0);
+    const pop = counties.reduce((a, c) => a + (c.population_2023 || 0), 0);
+    const mlDeserts = counties.filter(c => c.ml_class === 1).length;
+    document.getElementById('stCounties').textContent = n.toLocaleString('vi-VN');
+    document.getElementById('stAvgScore').textContent = avg.toFixed(1);
+    document.getElementById('stLocations').textContent = locs.toLocaleString('vi-VN');
+    document.getElementById('stMissing').textContent = Math.round(miss).toLocaleString('vi-VN');
+    document.getElementById('stPopulation').textContent = pop.toLocaleString('vi-VN');
+    document.getElementById('stDesertsML').textContent = mlDeserts.toLocaleString('vi-VN');
+    document.getElementById('stWorst').textContent = worst.county_label;
+  }
+
+  async function loadOptions() {
+    const res = await fetch('/api/options');
+    const data = await res.json();
+    const stateSel = document.getElementById('state');
+    stateSel.innerHTML = '<option value="">-- Tất cả --</option>' +
+      data.states.map(s => `<option value="${esc(s.abbr)}">${esc(s.name)} (${esc(s.abbr)})</option>`).join('');
+    const regionSel = document.getElementById('region');
+    regionSel.innerHTML = '<option value="">-- Tất cả --</option>' +
+      data.regions.map(r => `<option value="${esc(r.code)}">Region ${esc(r.code)} — ${esc(r.name)}</option>`).join('');
+  }
+
+  function filteredCounties() {
+    const st = document.getElementById('state').value;
+    const rg = document.getElementById('region').value;
+    return allCounties.filter(c =>
+      (!st || c.StateAbbreviation === st) && (!rg || String(c.HHSRegionCode) === rg));
+  }
+
+  async function refresh() {
+    document.getElementById('status').style.display = 'block';
+    const counties = filteredCounties();
+    renderMap(counties);
+    const st = document.getElementById('state').value;
+    const rg = document.getElementById('region').value;
+    const limit = document.getElementById('limit').value || 20;
+    const qs = new URLSearchParams();
+    if (st) qs.set('state', st);
+    if (rg) qs.set('region', rg);
+    qs.set('limit', limit);
+    try {
+      const res = await fetch(`/api/deserts?${qs}`);
+      const data = await res.json();
+      if (res.ok) renderDeserts(data.results);
+      else document.getElementById('desertWrap').innerHTML = `<div class="placeholder">${esc(data.error || 'Lỗi')}</div>`;
+    } catch (e) {
+      document.getElementById('desertWrap').innerHTML = `<div class="placeholder">Lỗi: ${esc(e)}</div>`;
+    }
+    document.getElementById('status').style.display = 'none';
+  }
+
+  document.getElementById('filterForm').addEventListener('submit', e => { e.preventDefault(); refresh(); });
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    document.getElementById('state').value = '';
+    document.getElementById('region').value = '';
+    document.getElementById('limit').value = 20;
+    refresh();
+  });
+
+  (async function init() {
+    await loadOptions();
+    const res = await fetch('/api/summary');
+    const data = await res.json();
+    allCounties = data.counties || [];
+    updateStats(allCounties);
+    renderMap(allCounties);
+    refresh();
+  })();
+</script>
+</body>
+</html>
